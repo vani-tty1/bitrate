@@ -2,9 +2,7 @@
 <img src="data/icons/hicolor/scalable/apps/io.github.vani_tty1.bitrate.svg" alt="bitrate logo" width="128"/>
 </div>
 
-[![Build Bundle](https://github.com/vani-tty1/velocity/actions/workflows/flatbuild-build.yaml/badge.svg)](https://github.com/vani-tty1/velocity/actions/workflows/flatbuild-build.yaml)
-
-[![Copr build status](https://copr.fedorainfracloud.org/coprs/vaniiiiii/velocity/package/velocity/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/vaniiiiii/velocity/package/velocity/)
+[![Build Bundle](https://github.com/vani-tty1/bitrate/actions/workflows/flatbuild-build.yaml/badge.svg)](https://github.com/vani-tty1/velocity/actions/workflows/flatbuild-build.yaml)
 
 # bitrate
 
@@ -13,9 +11,7 @@ A speedtest app using [librespeed](https://librespeed.org/) servers.
 ## Install
 
 >NOTE: You can install the latest build via the artifacts in the latest
-workflow run in the [Github Actions](https://github.com/vani-tty1/velocity/actions) page
-
-[![Packaging status](https://repology.org/badge/vertical-allrepos/velocity-speedtest.svg)](https://repology.org/project/velocity-speedtest/versions)
+workflow run in the [Github Actions](https://github.com/vani-tty1/bitrate/actions) page
 
 ## Building from source
 
