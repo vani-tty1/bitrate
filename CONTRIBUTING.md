@@ -1,8 +1,8 @@
-# Contributing to Velocity
+# Contributing to Bitrate
 
-We would love for you to contribute to Velocity!
+We would love for you to contribute to Bitrate!
 
-Velocity is a speed testing tool that runs tests against
+Bitrate is a speed testing tool that runs tests against
 [LibreSpeed](https://librespeed.org/) servers.
 
 ## Filing a bug
@@ -41,7 +41,7 @@ target your Pull Request at it.
 
 ## Portability
 
-Velocity is primarily focused on **GNU/Linux**.
+Bitrate is primarily focused on **GNU/Linux**.
 
 However, we do accept patches for other platforms. Please help me by keeping
 things working for yours, as we cannot test every possible configuration.

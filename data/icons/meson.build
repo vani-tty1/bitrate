@@ -1,4 +1,4 @@
-application_id = 'io.github.vani_tty1.velocity'
+application_id = 'io.github.vani_tty1.bitrate'
 
 scalable_dir = 'hicolor' / 'scalable' / 'apps'
 install_data(

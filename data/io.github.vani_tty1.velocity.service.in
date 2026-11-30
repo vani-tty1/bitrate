@@ -1,3 +1,0 @@
-[D-BUS Service]
-Name=io.github.vani_tty1.velocity
-Exec=@bindir@/velocity --gapplication-service

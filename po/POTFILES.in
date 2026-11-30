@@ -1,12 +1,12 @@
 # List of source files containing translatable strings.
 # Please keep this file sorted alphabetically.
-data/io.github.vani_tty1.velocity.desktop.in
-data/io.github.vani_tty1.velocity.metainfo.xml.in
-data/io.github.vani_tty1.velocity.gschema.xml
+data/io.github.vani_tty1.bitrate.desktop.in
+data/io.github.vani_tty1.bitrate.metainfo.xml.in
+data/io.github.vani_tty1.bitrate.gschema.xml
 src/main.c
 src/preferences-dialog.blp
-src/velocity-details-dialog.c
-src/velocity-format.c
-src/velocity-history.c
-src/velocity-window.c
-src/velocity-window.blp
+src/bitrate-details-dialog.c
+src/bitrate-format.c
+src/bitrate-history.c
+src/bitrate-window.c
+src/bitrate-window.blp

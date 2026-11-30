@@ -1,6 +1,6 @@
 blueprints = custom_target('blueprints',
   input: files(
-    'velocity-window.blp',
+    'bitrate-window.blp',
     'shortcuts-dialog.blp',
     'preferences-dialog.blp',
   ),
@@ -8,24 +8,24 @@ blueprints = custom_target('blueprints',
   command: [find_program('blueprint-compiler'), 'batch-compile', '@OUTPUT@', '@CURRENT_SOURCE_DIR@', '@INPUT@'],
 )
 
-velocity_sources = [
+bitrate_sources = [
   'main.c',
-  'velocity-accent.c',
-  'velocity-application.c',
-  'velocity-details-dialog.c',
-  'velocity-format.c',
-  'velocity-gauge.c',
-  'velocity-history.c',
-  'velocity-preferences-dialog.c',
-  'velocity-server-picker.c',
-  'velocity-window.c',
-  'velocity-speedtest.c',
-  'velocity-speedtest-ping.c',
-  'velocity-speedtest-servers.c',
-  'velocity-speedtest-transfer.c',
+  'bitrate-accent.c',
+  'bitrate-application.c',
+  'bitrate-details-dialog.c',
+  'bitrate-format.c',
+  'bitrate-gauge.c',
+  'bitrate-history.c',
+  'bitrate-preferences-dialog.c',
+  'bitrate-server-picker.c',
+  'bitrate-window.c',
+  'bitrate-speedtest.c',
+  'bitrate-speedtest-ping.c',
+  'bitrate-speedtest-servers.c',
+  'bitrate-speedtest-transfer.c',
 ]
 
-velocity_deps = [
+bitrate_deps = [
   dependency('gtk4'),
   dependency('libadwaita-1', version: '>= 1.8'),
   dependency('libsoup-3.0'),
@@ -33,14 +33,14 @@ velocity_deps = [
   cc.find_library('m', required: false),
 ]
 
-velocity_sources += gnome.compile_resources('velocity-resources',
-  'velocity.gresource.xml',
+bitrate_sources += gnome.compile_resources('bitrate-resources',
+  'bitrate.gresource.xml',
   source_dir: [meson.current_build_dir(), meson.project_build_root() / 'data'],
   dependencies: [appstream_file, blueprints],
-  c_name: 'velocity'
+  c_name: 'bitrate'
 )
 
-executable('velocity', velocity_sources,
-  dependencies: velocity_deps,
+executable('bitrate', bitrate_sources,
+  dependencies: bitrate_deps,
        install: true,
 )

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Bitrate
+Comment=Test your internet speed
+Exec=bitrate
+Icon=io.github.vani_tty1.bitrate
+Terminal=false
+Type=Application
+Categories=Utility;Network;
+Keywords=speedtest;ping;bandwidth
+StartupNotify=true
+DBusActivatable=true
+X-GNOME-UsesNotifications=true

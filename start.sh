@@ -40,7 +40,7 @@ start_mock_server() {
   ./build-aux/mock-librespeed.py "$port" &
   SERVER_PID=$!
   wait_for_port "$port"
-  export VELOCITY_SERVER_URL="http://127.0.0.1:$port/"
+  export BITRATE_SERVER_URL="http://127.0.0.1:$port/"
 }
 
 trap stop_mock_server EXIT INT TERM
@@ -52,4 +52,4 @@ if [[ "$USE_MOCK" == "1" ]]; then
   start_mock_server
 fi
 
-./build/src/velocity "$@"
+./build/src/bitrate "$@"

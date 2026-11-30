@@ -1,1 +1,1 @@
-i18n.gettext('velocity', preset: 'glib')
+i18n.gettext('bitrate', preset: 'glib')

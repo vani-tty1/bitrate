@@ -1,4 +1,4 @@
-project('velocity', 'c',
+project('bitrate', 'c',
           version: '0.5.0',
     meson_version: '>= 1.7.0',
   default_options: [ 'warning_level=2', 'werror=false', 'c_std=gnu23', ],
@@ -9,15 +9,15 @@ gnome = import('gnome')
 cc = meson.get_compiler('c')
 
 if get_option('profile') == 'development'
-  app_id = 'io.github.vani_tty1.velocity.Devel'
+  app_id = 'io.github.vani_tty1.bitrate.Devel'
 else
-  app_id = 'io.github.vani_tty1.velocity'
+  app_id = 'io.github.vani_tty1.bitrate'
 endif
 
 config_h = configuration_data()
 config_h.set_quoted('APP_ID', app_id)
 config_h.set_quoted('PACKAGE_VERSION', meson.project_version())
-config_h.set_quoted('GETTEXT_PACKAGE', 'velocity')
+config_h.set_quoted('GETTEXT_PACKAGE', 'bitrate')
 config_h.set_quoted('LOCALEDIR', get_option('prefix') / get_option('localedir'))
 configure_file(output: 'config.h', configuration: config_h)
 add_project_arguments(['-I' + meson.project_build_root()], language: 'c')

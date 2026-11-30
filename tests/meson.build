@@ -7,9 +7,9 @@ test_deps = [
 test_engine = executable('test-engine',
   [
     'engine-tests.c',
-    '../src/velocity-speedtest.c',
-    '../src/velocity-speedtest-ping.c',
-    '../src/velocity-speedtest-transfer.c',
+    '../src/bitrate-speedtest.c',
+    '../src/bitrate-speedtest-ping.c',
+    '../src/bitrate-speedtest-transfer.c',
   ],
   include_directories: include_directories('../src'),
   dependencies: test_deps,

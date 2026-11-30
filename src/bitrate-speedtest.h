@@ -1,0 +1,84 @@
+/* bitrate-speedtest.h
+ *
+ * Copyright 2026 Giovanni
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+#pragma once
+
+#include <glib-object.h>
+
+G_BEGIN_DECLS
+
+#define BITRATE_TYPE_SPEEDTEST (bitrate_speedtest_get_type ())
+
+G_DECLARE_FINAL_TYPE (BitrateSpeedtest, bitrate_speedtest, BITRATE, SPEEDTEST, GObject)
+
+typedef enum
+{
+  BITRATE_PHASE_IDLE,
+  BITRATE_PHASE_SERVER,
+  BITRATE_PHASE_PING,
+  BITRATE_PHASE_DOWNLOAD,
+  BITRATE_PHASE_UPLOAD,
+  BITRATE_PHASE_DONE,
+  BITRATE_PHASE_FAILED,
+} BitratePhase;
+
+// Which kind of speed test server an endpoint is.
+typedef enum
+{
+  BITRATE_BACKEND_LIBRESPEED,
+  BITRATE_N_BACKENDS,
+} BitrateBackend;
+
+BitrateSpeedtest *bitrate_speedtest_new (void);
+
+void bitrate_speedtest_start (BitrateSpeedtest *self);
+void bitrate_speedtest_cancel (BitrateSpeedtest *self);
+
+void bitrate_speedtest_load_servers (BitrateSpeedtest *self);
+void bitrate_speedtest_set_preferred_server (BitrateSpeedtest *self, const char *base);
+guint bitrate_speedtest_get_n_servers (BitrateSpeedtest *self);
+const char *bitrate_speedtest_get_server_name_at (BitrateSpeedtest *self, guint index);
+const char *bitrate_speedtest_get_server_base_at (BitrateSpeedtest *self, guint index);
+
+// Name of the server that was probed in the background, or NULL if none is ready.
+const char *bitrate_speedtest_get_best_server (BitrateSpeedtest *self);
+gboolean bitrate_speedtest_is_preloading (BitrateSpeedtest *self);
+
+// Turn background probing on or off, e.g. while the window is hidden.
+// A test that is already running is never touched.
+void bitrate_speedtest_set_preload_enabled (BitrateSpeedtest *self, gboolean enabled);
+
+// Save and restore the cached best server, as a "(sissssx)" variant, so it
+// survives restarts. Restoring ignores anything expired or malformed.
+GVariant *bitrate_speedtest_get_best_server_state (BitrateSpeedtest *self);
+void bitrate_speedtest_set_best_server_state (BitrateSpeedtest *self, GVariant *state);
+
+BitratePhase bitrate_speedtest_get_phase (BitrateSpeedtest *self);
+const char *bitrate_speedtest_get_server (BitrateSpeedtest *self);
+double bitrate_speedtest_get_ping (BitrateSpeedtest *self);
+double bitrate_speedtest_get_jitter (BitrateSpeedtest *self);
+double bitrate_speedtest_get_download (BitrateSpeedtest *self);
+double bitrate_speedtest_get_upload (BitrateSpeedtest *self);
+
+// Payload bytes moved so far by the transfer phases (no HTTP/TLS overhead).
+gint64 bitrate_speedtest_get_data_used (BitrateSpeedtest *self);
+
+G_END_DECLS
+

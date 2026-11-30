@@ -1,12 +1,12 @@
 <div align="start">
-<img src="data/icons/hicolor/scalable/apps/io.github.vani_tty1.velocity.svg" alt="velocity logo" width="128"/>
+<img src="data/icons/hicolor/scalable/apps/io.github.vani_tty1.bitrate.svg" alt="bitrate logo" width="128"/>
 </div>
 
 [![Build Bundle](https://github.com/vani-tty1/velocity/actions/workflows/flatbuild-build.yaml/badge.svg)](https://github.com/vani-tty1/velocity/actions/workflows/flatbuild-build.yaml)
 
 [![Copr build status](https://copr.fedorainfracloud.org/coprs/vaniiiiii/velocity/package/velocity/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/vaniiiiii/velocity/package/velocity/)
 
-# velocity
+# bitrate
 
 A speedtest app using [librespeed](https://librespeed.org/) servers.
 
@@ -21,8 +21,8 @@ workflow run in the [Github Actions](https://github.com/vani-tty1/velocity/actio
 
 You can use the bash script [`start.sh`](start.sh) for automatically building and launching it.
 
-For development you can point Velocity at the mock server with
-`VELOCITY_SERVER_URL` if the network is not available or is metered.
+For development you can point Bitrate at the mock server with
+`BITRATE_SERVER_URL` if the network is not available or is metered.
 `build-aux/mock-librespeed.py` is a local stand-in.
 
 

@@ -22,20 +22,20 @@
 
 #include <glib/gi18n.h>
 
-#include "velocity-application.h"
+#include "bitrate-application.h"
 
 int
 main (int argc,
       char *argv[])
 {
-  g_autoptr (VelocityApplication) app = NULL;
+  g_autoptr (BitrateApplication) app = NULL;
   int ret;
 
   bindtextdomain (GETTEXT_PACKAGE, LOCALEDIR);
   bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
   textdomain (GETTEXT_PACKAGE);
 
-  app = velocity_application_new (APP_ID, G_APPLICATION_DEFAULT_FLAGS);
+  app = bitrate_application_new (APP_ID, G_APPLICATION_DEFAULT_FLAGS);
   ret = g_application_run (G_APPLICATION (app), argc, argv);
 
   return ret;
