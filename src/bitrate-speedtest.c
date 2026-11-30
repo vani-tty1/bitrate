@@ -44,7 +44,7 @@ static guint signals[N_SIGNALS];
 
 void
 bitrate_speedtest_set_phase (BitrateSpeedtest *self,
-                              BitratePhase phase)
+                             BitratePhase phase)
 {
   self->phase = phase;
   g_signal_emit (self, signals[SIGNAL_PHASE_CHANGED], 0, (int) phase);
@@ -56,8 +56,8 @@ bitrate_speedtest_set_phase (BitrateSpeedtest *self,
 
 void
 bitrate_speedtest_emit_progress (BitrateSpeedtest *self,
-                                  BitratePhase phase,
-                                  double value)
+                                 BitratePhase phase,
+                                 double value)
 {
   g_signal_emit (self, signals[SIGNAL_PROGRESS], 0, (int) phase, value);
 }
@@ -124,7 +124,7 @@ bitrate_speedtest_cancel_everything (BitrateSpeedtest *self)
 
 void
 bitrate_speedtest_fail (BitrateSpeedtest *self,
-                         const char *message)
+                        const char *message)
 {
   bitrate_speedtest_cancel_everything (self);
   bitrate_speedtest_set_phase (self, BITRATE_PHASE_FAILED);
@@ -133,8 +133,8 @@ bitrate_speedtest_fail (BitrateSpeedtest *self,
 
 char *
 bitrate_speedtest_build_url (BitrateSpeedtest *self,
-                              const char *path,
-                              const char *extra_query)
+                             const char *path,
+                             const char *extra_query)
 {
   const char *sep = strchr (path, '?') != NULL ? "&" : "?";
 
@@ -161,7 +161,7 @@ bitrate_speedtest_start (BitrateSpeedtest *self)
 
 void
 bitrate_speedtest_set_preferred_server (BitrateSpeedtest *self,
-                                         const char *base)
+                                        const char *base)
 {
   gboolean was_set;
 

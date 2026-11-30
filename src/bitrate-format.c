@@ -34,7 +34,7 @@ bitrate_format_mbps (double mbps)
 
 char *
 bitrate_format_ms (double ms,
-                    gboolean with_unit)
+                   gboolean with_unit)
 {
   if (ms < 10.0)
     return g_strdup_printf (with_unit ? _ ("%.1f ms") : "%.1f", ms);

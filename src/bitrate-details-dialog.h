@@ -28,8 +28,9 @@ G_BEGIN_DECLS
 typedef void (*BitrateDetailsDeleted) (JsonObject *entry, gpointer user_data);
 
 void bitrate_show_details_dialog (GtkWindow *parent,
-                                   JsonObject *entry,
-                                   BitrateDetailsDeleted deleted,
-                                   gpointer user_data);
+                                  JsonObject *entry,
+                                  BitrateDetailsDeleted deleted,
+                                  gpointer user_data);
 
 G_END_DECLS
+

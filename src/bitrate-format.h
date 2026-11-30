@@ -26,6 +26,7 @@ G_BEGIN_DECLS
 
 char *bitrate_format_mbps (double mbps);
 char *bitrate_format_ms (double ms,
-                          gboolean with_unit);
+                         gboolean with_unit);
 
 G_END_DECLS
+

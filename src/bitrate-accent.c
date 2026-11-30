@@ -88,4 +88,3 @@ bitrate_accent_init (void)
 
   apply_accent ();
 }
-

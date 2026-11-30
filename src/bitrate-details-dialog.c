@@ -111,9 +111,9 @@ on_delete_clicked (GtkButton *button,
 
 void
 bitrate_show_details_dialog (GtkWindow *parent,
-                              JsonObject *entry,
-                              BitrateDetailsDeleted deleted,
-                              gpointer user_data)
+                             JsonObject *entry,
+                             BitrateDetailsDeleted deleted,
+                             gpointer user_data)
 {
   DetailsState *state = g_new0 (DetailsState, 1);
   AdwDialog *dialog = adw_dialog_new ();

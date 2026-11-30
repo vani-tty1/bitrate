@@ -193,8 +193,8 @@ on_export_finished (GObject *source,
 
 BitrateHistory *
 bitrate_history_new (GtkWindow *window,
-                      GtkListBox *list,
-                      GtkStack *stack)
+                     GtkListBox *list,
+                     GtkStack *stack)
 {
   BitrateHistory *self = g_new0 (BitrateHistory, 1);
 
@@ -252,7 +252,7 @@ bitrate_history_load (BitrateHistory *self)
 
 void
 bitrate_history_add_result (BitrateHistory *self,
-                             BitrateSpeedtest *test)
+                            BitrateSpeedtest *test)
 {
   const char *server = bitrate_speedtest_get_server (test);
   JsonObject *entry = json_object_new ();
@@ -284,7 +284,7 @@ bitrate_history_add_result (BitrateHistory *self,
 
 void
 bitrate_history_show_details (BitrateHistory *self,
-                               GtkListBoxRow *row)
+                              GtkListBoxRow *row)
 {
   JsonObject *entry = g_object_get_data (G_OBJECT (row), "entry");
 

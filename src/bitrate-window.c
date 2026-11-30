@@ -140,7 +140,7 @@ static void
 on_server_row_activated (BitrateWindow *self)
 {
   bitrate_show_server_dialog (GTK_WINDOW (self), G_LIST_MODEL (self->server_names),
-                               self->server_selected, on_server_picked, self);
+                              self->server_selected, on_server_picked, self);
 }
 
 static void
@@ -455,7 +455,7 @@ on_suspended_changed (GObject *object,
                       BitrateWindow *self)
 {
   bitrate_speedtest_set_preload_enabled (self->test,
-                                          !gtk_window_is_suspended (GTK_WINDOW (self)));
+                                         !gtk_window_is_suspended (GTK_WINDOW (self)));
 }
 
 static void
@@ -520,7 +520,7 @@ bitrate_window_init (BitrateWindow *self)
   self->settings = g_settings_new ("io.github.vani_tty1.bitrate");
   self->speed_gauge = bitrate_gauge_new (self->gauge, self->settings);
   self->history = bitrate_history_new (GTK_WINDOW (self), self->history_list,
-                                        self->history_stack);
+                                       self->history_stack);
 
   if (g_str_has_suffix (APP_ID, ".Devel"))
     gtk_widget_add_css_class (GTK_WIDGET (self), "devel");

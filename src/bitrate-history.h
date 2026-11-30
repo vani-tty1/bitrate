@@ -28,15 +28,16 @@ G_BEGIN_DECLS
 typedef struct _BitrateHistory BitrateHistory;
 
 BitrateHistory *bitrate_history_new (GtkWindow *window,
-                                       GtkListBox *list,
-                                       GtkStack *stack);
+                                     GtkListBox *list,
+                                     GtkStack *stack);
 void bitrate_history_free (BitrateHistory *self);
 void bitrate_history_load (BitrateHistory *self);
 void bitrate_history_add_result (BitrateHistory *self,
-                                  BitrateSpeedtest *test);
+                                 BitrateSpeedtest *test);
 void bitrate_history_show_details (BitrateHistory *self,
-                                    GtkListBoxRow *row);
+                                   GtkListBoxRow *row);
 void bitrate_history_confirm_clear (BitrateHistory *self);
 void bitrate_history_export (BitrateHistory *self);
 
 G_END_DECLS
+

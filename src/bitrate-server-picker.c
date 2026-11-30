@@ -61,10 +61,10 @@ server_dialog_on_row_activated (GtkListBox *list,
 
 void
 bitrate_show_server_dialog (GtkWindow *parent,
-                             GListModel *names,
-                             guint selected,
-                             BitrateServerPicked picked,
-                             gpointer user_data)
+                            GListModel *names,
+                            guint selected,
+                            BitrateServerPicked picked,
+                            gpointer user_data)
 {
   ServerDialogState *state = g_new0 (ServerDialogState, 1);
   AdwDialog *dialog = adw_dialog_new ();

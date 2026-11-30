@@ -296,7 +296,7 @@ tick_cb (gpointer user_data)
 
 void
 bitrate_speedtest_start_transfer (BitrateSpeedtest *self,
-                                   BitratePhase phase)
+                                  BitratePhase phase)
 {
   int n = phase == BITRATE_PHASE_DOWNLOAD ? DL_STREAMS : UL_STREAMS;
 
@@ -342,4 +342,3 @@ bitrate_speedtest_start_transfer (BitrateSpeedtest *self,
       stream_start (s);
     }
 }
-

@@ -29,7 +29,7 @@ G_BEGIN_DECLS
 G_DECLARE_FINAL_TYPE (BitrateApplication, bitrate_application, BITRATE, APPLICATION, AdwApplication)
 
 BitrateApplication *bitrate_application_new (const char *application_id,
-                                               GApplicationFlags flags);
+                                             GApplicationFlags flags);
 
 G_END_DECLS
 

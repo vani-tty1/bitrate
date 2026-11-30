@@ -18,11 +18,11 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-#include "config.h"
 #include "bitrate-accent.h"
 #include "bitrate-application.h"
 #include "bitrate-preferences-dialog.h"
 #include "bitrate-window.h"
+#include "config.h"
 #include <glib/gi18n.h>
 
 struct _BitrateApplication
@@ -34,7 +34,7 @@ G_DEFINE_FINAL_TYPE (BitrateApplication, bitrate_application, ADW_TYPE_APPLICATI
 
 BitrateApplication *
 bitrate_application_new (const char *application_id,
-                          GApplicationFlags flags)
+                         GApplicationFlags flags)
 {
   g_return_val_if_fail (application_id != NULL, NULL);
 
@@ -80,8 +80,8 @@ bitrate_application_class_init (BitrateApplicationClass *klass)
 
 static void
 bitrate_application_about_action (GSimpleAction *action,
-                                   GVariant *parameter,
-                                   gpointer user_data)
+                                  GVariant *parameter,
+                                  gpointer user_data)
 {
   BitrateApplication *self = user_data;
   GtkWindow *window = gtk_application_get_active_window (GTK_APPLICATION (self));
@@ -92,6 +92,7 @@ bitrate_application_about_action (GSimpleAction *action,
   AdwDialog *dialog;
   static const char *developers[] = { "Giovanni Rafanan <giovannirafanan609@gmail.com>", NULL };
   static const char *designers[] = { "Giovanni Rafanan <giovannirafanan609@gmail.com>", NULL };
+  static const char *acknowledgement[] = { "LibreSpeed https://librespeed.org/", NULL };
 
   if (!g_file_get_contents ("/etc/os-release", &os_release_content, NULL, &error))
     {
@@ -118,15 +119,18 @@ bitrate_application_about_action (GSimpleAction *action,
   adw_about_dialog_set_developers (ADW_ABOUT_DIALOG (dialog), developers);
   adw_about_dialog_set_designers (ADW_ABOUT_DIALOG (dialog), designers);
   adw_about_dialog_set_debug_info (ADW_ABOUT_DIALOG (dialog), debug_text);
+  adw_about_dialog_add_acknowledgement_section (ADW_ABOUT_DIALOG (dialog), "Special Thanks", acknowledgement);
   adw_about_dialog_set_debug_info_filename (ADW_ABOUT_DIALOG (dialog), "bitrate-debug.txt");
+  adw_dialog_set_content_width (dialog, 400);
+  adw_dialog_set_content_height (dialog, 650);
 
   adw_dialog_present (dialog, GTK_WIDGET (window));
 }
 
 static void
 bitrate_application_quit_action (GSimpleAction *action,
-                                  GVariant *parameter,
-                                  gpointer user_data)
+                                 GVariant *parameter,
+                                 gpointer user_data)
 {
   BitrateApplication *self = user_data;
 
@@ -137,8 +141,8 @@ bitrate_application_quit_action (GSimpleAction *action,
 
 static void
 bitrate_application_show_window_action (GSimpleAction *action,
-                                         GVariant *parameter,
-                                         gpointer user_data)
+                                        GVariant *parameter,
+                                        gpointer user_data)
 {
   GtkWindow *window = gtk_application_get_active_window (GTK_APPLICATION (user_data));
 
@@ -148,8 +152,8 @@ bitrate_application_show_window_action (GSimpleAction *action,
 
 static void
 bitrate_application_preferences_action (GSimpleAction *action,
-                                         GVariant *parameter,
-                                         gpointer user_data)
+                                        GVariant *parameter,
+                                        gpointer user_data)
 {
   GtkWindow *parent = gtk_application_get_active_window (GTK_APPLICATION (user_data));
 
@@ -178,4 +182,3 @@ bitrate_application_init (BitrateApplication *self)
                                          "app.preferences",
                                          (const char *[]) { "<control>comma", NULL });
 }
-

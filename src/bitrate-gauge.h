@@ -27,10 +27,11 @@ G_BEGIN_DECLS
 typedef struct _BitrateGauge BitrateGauge;
 
 BitrateGauge *bitrate_gauge_new (GtkDrawingArea *area,
-                                   GSettings *settings);
+                                 GSettings *settings);
 void bitrate_gauge_free (BitrateGauge *self);
 void bitrate_gauge_set_speed (BitrateGauge *self,
-                               double mbps);
+                              double mbps);
 void bitrate_gauge_reset (BitrateGauge *self);
 
 G_END_DECLS
+

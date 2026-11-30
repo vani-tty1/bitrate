@@ -29,3 +29,4 @@ G_BEGIN_DECLS
 G_DECLARE_FINAL_TYPE (BitrateWindow, bitrate_window, BITRATE, WINDOW, AdwApplicationWindow)
 
 G_END_DECLS
+

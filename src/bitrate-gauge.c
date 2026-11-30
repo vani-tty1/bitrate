@@ -161,7 +161,7 @@ set_target (BitrateGauge *self,
 
 BitrateGauge *
 bitrate_gauge_new (GtkDrawingArea *area,
-                    GSettings *settings)
+                   GSettings *settings)
 {
   BitrateGauge *self = g_new0 (BitrateGauge, 1);
 
@@ -199,7 +199,7 @@ bitrate_gauge_free (BitrateGauge *self)
 
 void
 bitrate_gauge_set_speed (BitrateGauge *self,
-                          double mbps)
+                         double mbps)
 {
   set_target (self, mbps_to_fraction (mbps, self->max));
 }

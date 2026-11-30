@@ -102,17 +102,17 @@ struct _BitrateSpeedtest
 };
 
 void bitrate_speedtest_set_phase (BitrateSpeedtest *self,
-                                   BitratePhase phase);
+                                  BitratePhase phase);
 void bitrate_speedtest_fail (BitrateSpeedtest *self,
-                              const char *message);
+                             const char *message);
 void bitrate_speedtest_stop_tick (BitrateSpeedtest *self);
 void bitrate_speedtest_cancel_everything (BitrateSpeedtest *self);
 char *bitrate_speedtest_build_url (BitrateSpeedtest *self,
-                                    const char *path,
-                                    const char *extra_query);
+                                   const char *path,
+                                   const char *extra_query);
 void bitrate_speedtest_emit_progress (BitrateSpeedtest *self,
-                                       BitratePhase phase,
-                                       double value);
+                                      BitratePhase phase,
+                                      double value);
 void bitrate_speedtest_emit_finished (BitrateSpeedtest *self);
 void bitrate_speedtest_emit_servers_changed (BitrateSpeedtest *self);
 void bitrate_speedtest_emit_best_server_changed (BitrateSpeedtest *self);
@@ -134,7 +134,7 @@ void bitrate_speedtest_start_ping (BitrateSpeedtest *self);
 
 // download/upload streams
 void bitrate_speedtest_start_transfer (BitrateSpeedtest *self,
-                                        BitratePhase phase);
+                                       BitratePhase phase);
 
 G_END_DECLS
 

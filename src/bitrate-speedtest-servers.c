@@ -360,7 +360,7 @@ bitrate_speedtest_preload_best_server (BitrateSpeedtest *self)
 
 void
 bitrate_speedtest_set_preload_enabled (BitrateSpeedtest *self,
-                                        gboolean enabled)
+                                       gboolean enabled)
 {
   g_return_if_fail (BITRATE_IS_SPEEDTEST (self));
 
@@ -457,7 +457,7 @@ valid_cached_path (const char *path)
 
 void
 bitrate_speedtest_set_best_server_state (BitrateSpeedtest *self,
-                                          GVariant *state)
+                                         GVariant *state)
 {
   const char *name, *base, *dl, *ul, *ping;
   g_autofree char *checked_base = NULL;
@@ -793,7 +793,7 @@ bitrate_speedtest_get_n_servers (BitrateSpeedtest *self)
 
 const char *
 bitrate_speedtest_get_server_name_at (BitrateSpeedtest *self,
-                                       guint index)
+                                      guint index)
 {
   Candidate *c;
 
@@ -806,7 +806,7 @@ bitrate_speedtest_get_server_name_at (BitrateSpeedtest *self,
 
 const char *
 bitrate_speedtest_get_server_base_at (BitrateSpeedtest *self,
-                                       guint index)
+                                      guint index)
 {
   Candidate *c;
 
