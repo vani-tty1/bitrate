@@ -21,6 +21,7 @@
 #pragma once
 
 #include "bitrate-speedtest.h"
+#include "bitrate-trends.h"
 #include <adwaita.h>
 
 G_BEGIN_DECLS
@@ -29,7 +30,8 @@ typedef struct _BitrateHistory BitrateHistory;
 
 BitrateHistory *bitrate_history_new (GtkWindow *window,
                                      GtkListBox *list,
-                                     GtkStack *stack);
+                                     GtkStack *stack,
+                                     BitrateTrends *trends);
 void bitrate_history_free (BitrateHistory *self);
 void bitrate_history_load (BitrateHistory *self);
 void bitrate_history_add_result (BitrateHistory *self,

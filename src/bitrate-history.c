@@ -32,6 +32,7 @@ struct _BitrateHistory
   GtkWindow *window;
   GtkListBox *list;
   GtkStack *stack;
+  BitrateTrends *trends;
   JsonArray *entries;
 };
 
@@ -80,6 +81,12 @@ history_serialize (BitrateHistory *self,
 }
 
 static void
+history_update_trends (BitrateHistory *self)
+{
+  bitrate_trends_set_entries (self->trends, self->entries);
+}
+
+static void
 history_write (BitrateHistory *self)
 {
   g_autofree char *path = history_path ();
@@ -92,6 +99,8 @@ history_write (BitrateHistory *self)
   g_mkdir_with_parents (dir, 0700);
   if (!g_file_set_contents (path, data, length, &error))
     g_warning ("Could not save history: %s", error->message);
+
+  history_update_trends (self);
 }
 
 static void
@@ -194,13 +203,15 @@ on_export_finished (GObject *source,
 BitrateHistory *
 bitrate_history_new (GtkWindow *window,
                      GtkListBox *list,
-                     GtkStack *stack)
+                     GtkStack *stack,
+                     BitrateTrends *trends)
 {
   BitrateHistory *self = g_new0 (BitrateHistory, 1);
 
   self->window = window;
   self->list = list;
   self->stack = stack;
+  self->trends = trends;
   self->entries = json_array_new ();
 
   return self;
@@ -248,6 +259,8 @@ bitrate_history_load (BitrateHistory *self)
 
   if (json_array_get_length (self->entries) > 0)
     gtk_stack_set_visible_child_name (self->stack, "list");
+
+  history_update_trends (self);
 }
 
 void

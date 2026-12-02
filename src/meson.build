@@ -18,6 +18,7 @@ bitrate_sources = [
   'bitrate-history.c',
   'bitrate-preferences-dialog.c',
   'bitrate-server-picker.c',
+  'bitrate-trends.c',
   'bitrate-window.c',
   'bitrate-speedtest.c',
   'bitrate-speedtest-ping.c',

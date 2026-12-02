@@ -338,6 +338,40 @@ template $BitrateWindow: Adw.ApplicationWindow {
                   margin-start: 12;
                   margin-end: 12;
 
+                  Box trends_box {
+                    orientation: vertical;
+                    spacing: 12;
+                    visible: false;
+
+                    styles [
+                      "card",
+                    ]
+
+                    Adw.ToggleGroup trend_metric {
+                      halign: center;
+                      margin-top: 12;
+                      notify::active-name => $on_trend_metric_changed() swapped;
+
+                      Adw.Toggle {
+                        name: "speed";
+                        label: _("Speed");
+                      }
+
+                      Adw.Toggle {
+                        name: "ping";
+                        label: _("Ping");
+                      }
+                    }
+
+                    DrawingArea trends_area {
+                      content-height: 180;
+                      margin-bottom: 12;
+                      margin-start: 12;
+                      margin-end: 12;
+                      accessible-role: img;
+                    }
+                  }
+
                   ListBox history_list {
                     selection-mode: none;
                     row-activated => $on_history_row_activated() swapped;

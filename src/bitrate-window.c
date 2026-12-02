@@ -27,6 +27,7 @@
 #include "bitrate-history.h"
 #include "bitrate-server-picker.h"
 #include "bitrate-speedtest.h"
+#include "bitrate-trends.h"
 #include "bitrate-window.h"
 
 struct _BitrateWindow
@@ -46,9 +47,13 @@ struct _BitrateWindow
   GtkLabel *jitter_value;
   GtkStack *history_stack;
   GtkListBox *history_list;
+  GtkWidget *trends_box;
+  GtkDrawingArea *trends_area;
+  AdwToggleGroup *trend_metric;
   AdwActionRow *server_row;
 
   BitrateGauge *speed_gauge;
+  BitrateTrends *trends;
   BitrateHistory *history;
   GSettings *settings;
   GtkStringList *server_names;
@@ -63,6 +68,20 @@ on_history_row_activated (BitrateWindow *self,
                           GtkListBoxRow *row)
 {
   bitrate_history_show_details (self->history, row);
+}
+
+static void
+on_trend_metric_changed (BitrateWindow *self)
+{
+  const char *name = adw_toggle_group_get_active_name (self->trend_metric);
+
+  // also fires while the template is built, before the chart exists
+  if (self->trends == NULL)
+    return;
+
+  bitrate_trends_set_metric (self->trends,
+                             g_strcmp0 (name, "ping") == 0 ? BITRATE_TREND_PING
+                                                           : BITRATE_TREND_SPEED);
 }
 
 static void
@@ -471,6 +490,7 @@ bitrate_window_dispose (GObject *object)
     }
   g_clear_pointer (&self->speed_gauge, bitrate_gauge_free);
   g_clear_pointer (&self->history, bitrate_history_free);
+  g_clear_pointer (&self->trends, bitrate_trends_free);
   g_clear_object (&self->settings);
   g_clear_object (&self->server_names);
 
@@ -499,12 +519,16 @@ bitrate_window_class_init (BitrateWindowClass *klass)
   gtk_widget_class_bind_template_child (widget_class, BitrateWindow, jitter_value);
   gtk_widget_class_bind_template_child (widget_class, BitrateWindow, history_stack);
   gtk_widget_class_bind_template_child (widget_class, BitrateWindow, history_list);
+  gtk_widget_class_bind_template_child (widget_class, BitrateWindow, trends_box);
+  gtk_widget_class_bind_template_child (widget_class, BitrateWindow, trends_area);
+  gtk_widget_class_bind_template_child (widget_class, BitrateWindow, trend_metric);
   gtk_widget_class_bind_template_child (widget_class, BitrateWindow, server_row);
   gtk_widget_class_bind_template_callback (widget_class, on_start_clicked);
   gtk_widget_class_bind_template_callback (widget_class, on_server_row_activated);
   gtk_widget_class_bind_template_callback (widget_class, on_export_clicked);
   gtk_widget_class_bind_template_callback (widget_class, on_clear_clicked);
   gtk_widget_class_bind_template_callback (widget_class, on_history_row_activated);
+  gtk_widget_class_bind_template_callback (widget_class, on_trend_metric_changed);
 }
 
 static void
@@ -519,8 +543,9 @@ bitrate_window_init (BitrateWindow *self)
 
   self->settings = g_settings_new ("io.github.vani_tty1.bitrate");
   self->speed_gauge = bitrate_gauge_new (self->gauge, self->settings);
+  self->trends = bitrate_trends_new (self->trends_box, self->trends_area, self->settings);
   self->history = bitrate_history_new (GTK_WINDOW (self), self->history_list,
-                                       self->history_stack);
+                                       self->history_stack, self->trends);
 
   if (g_str_has_suffix (APP_ID, ".Devel"))
     gtk_widget_add_css_class (GTK_WIDGET (self), "devel");

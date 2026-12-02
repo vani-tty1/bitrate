@@ -41,6 +41,21 @@ bitrate_accent_get_rgba (const char *id, GdkRGBA *rgba)
   return FALSE;
 }
 
+void
+bitrate_accent_get_current (GSettings *source, GdkRGBA *rgba)
+{
+  g_autofree char *id = g_settings_get_string (source, "accent-color");
+
+  if (!bitrate_accent_get_rgba (id, rgba))
+    {
+      AdwStyleManager *manager = adw_style_manager_get_default ();
+      GdkRGBA *system = adw_style_manager_get_accent_color_rgba (manager);
+
+      *rgba = *system;
+      gdk_rgba_free (system);
+    }
+}
+
 static void
 apply_accent (void)
 {

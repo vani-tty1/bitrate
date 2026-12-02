@@ -65,18 +65,7 @@ on_max_setting_changed (GSettings *settings,
 static void
 update_accent (BitrateGauge *self)
 {
-  g_autofree char *id = g_settings_get_string (self->settings, "accent-color");
-
-  if (!bitrate_accent_get_rgba (id, &self->accent))
-    {
-      AdwStyleManager *manager = adw_style_manager_get_default ();
-      GdkRGBA *rgba = adw_style_manager_get_accent_color_rgba (manager);
-
-      // the getter returns a newly allocated GdkRGBA
-      self->accent = *rgba;
-      gdk_rgba_free (rgba);
-    }
-
+  bitrate_accent_get_current (self->settings, &self->accent);
   gtk_widget_queue_draw (GTK_WIDGET (self->area));
 }
 
