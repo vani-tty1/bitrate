@@ -8,7 +8,7 @@ Bitrate is a speed testing tool that runs tests against
 ## Filing a bug
 
 Please file bugs on the
-[issue tracker](https://github.com/vani-tty1/velocity/issues)
+[issue tracker](https://github.com/vani-tty1/bitrate/issues)
 after checking that the bug has not already been reported or fixed in the
 latest `preview` branch.
 
@@ -20,18 +20,12 @@ A good bug report includes:
  * Which LibreSpeed server you were testing against
  * Any relevant output or error messages
 
-__Please do not file issues for feature requests.__
-Open a thread in
-[Discussions](https://github.com/vani-tty1/velocity/discussions) first so the
-idea can be talked through before any code is written.
-Once there is agreement on the approach, open a Pull Request and I'd be happy
-to review it and help you get it merged.
 
 ## Asking for Help
 
 If you have questions, or would like to start on a new feature and want to get
 oriented first, start a thread in
-[Discussions](https://github.com/vani-tty1/velocity/discussions).
+[Discussions](https://github.com/vani-tty1/bitrate/discussions).
 
 
 ## Branches
