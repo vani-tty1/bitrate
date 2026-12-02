@@ -7,7 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 # Speed configuration
-TARGET_MBPS = 100  # Target speed cap in Mbps
+TARGET_MBPS = 200  # Target speed cap in Mbps
 BYTES_PER_SEC = (TARGET_MBPS * 1_000_000) / 8
 
 BLOCK = os.urandom(1024 * 1024)
