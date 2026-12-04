@@ -1,12 +1,15 @@
 # List of source files containing translatable strings.
 # Please keep this file sorted alphabetically.
 data/io.github.vani_tty1.bitrate.desktop.in
-data/io.github.vani_tty1.bitrate.metainfo.xml.in
 data/io.github.vani_tty1.bitrate.gschema.xml
+data/io.github.vani_tty1.bitrate.metainfo.xml.in
 src/main.c
-src/preferences-dialog.blp
 src/bitrate-details-dialog.c
 src/bitrate-format.c
 src/bitrate-history.c
-src/bitrate-window.c
+src/bitrate-server-picker.c
+src/bitrate-trends.c
 src/bitrate-window.blp
+src/bitrate-window.c
+src/preferences-dialog.blp
+src/shortcuts-dialog.blp
