@@ -21,6 +21,8 @@ For development you can point Bitrate at the mock server with
 `BITRATE_SERVER_URL` if the network is not available or is metered.
 `build-aux/mock-librespeed.py` is a local stand-in.
 
+To test against your own LibreSpeed server, enter its URL under
+**Server → Custom server URL**.
 
 ## License
 
