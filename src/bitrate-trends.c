@@ -24,9 +24,8 @@
 #include <glib/gi18n.h>
 #include <math.h>
 
-// the chart needs at least two results to show a trend.
 // you know I am actually losing my mind now
-#define TRENDS_MIN_ENTRIES 2
+#define TRENDS_MIN_ENTRIES 4
 
 #define PLOT_LEFT 40.0
 #define PLOT_RIGHT 8.0
@@ -360,3 +359,4 @@ bitrate_trends_set_metric (BitrateTrends *self,
   self->metric = metric;
   gtk_widget_queue_draw (GTK_WIDGET (self->area));
 }
+

@@ -55,8 +55,19 @@
 
   <releases>
 
+    <release version="0.6.1" date="2026-12-04">
+      <url type="details">https://github.com/vani-tty1/bitrate/releases/latest/</url>
+      <description translate="no">
+        <p>This is a stable release with the following changes: </p>
+        <ul>
+          <li>Fix missing icons</li>
+          <li>Require at least 4 results for trends to appear</li>
+        </ul>
+      </description>
+    </release>
 
-    <release version="0.6.0" date="2026-12-25">
+
+    <release version="0.6.0" date="2026-12-04">
       <url type="details">https://github.com/vani-tty1/bitrate/releases/latest/</url>
       <description translate="no">
         <p>This is a stable release with the following changes: </p>
