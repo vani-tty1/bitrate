@@ -48,6 +48,57 @@ server_dialog_on_search_changed (GtkListBox *list)
   gtk_list_box_invalidate_filter (list);
 }
 
+// Returns a base URL with a scheme and trailing slash, or NULL if it isn't one
+static char *
+normalize_custom_url (const char *text)
+{
+  g_autofree char *stripped = g_strstrip (g_strdup (text));
+  g_autofree char *url = NULL;
+  g_autoptr (GUri) uri = NULL;
+  const char *host;
+
+  if (stripped[0] == '\0')
+    return NULL;
+
+  if (g_str_has_prefix (stripped, "http://") || g_str_has_prefix (stripped, "https://"))
+    url = g_steal_pointer (&stripped);
+  else
+    url = g_strconcat ("https://", stripped, NULL);
+
+  uri = g_uri_parse (url, G_URI_FLAGS_NONE, NULL);
+  host = uri != NULL ? g_uri_get_host (uri) : NULL;
+  if (host == NULL || host[0] == '\0')
+    return NULL;
+
+  if (g_str_has_suffix (url, "/"))
+    return g_steal_pointer (&url);
+
+  return g_strconcat (url, "/", NULL);
+}
+
+static void
+server_dialog_on_custom_apply (AdwEntryRow *entry,
+                               AdwDialog *dialog)
+{
+  ServerDialogState *state = g_object_get_data (G_OBJECT (dialog), "bitrate-server-state");
+  g_autofree char *url = normalize_custom_url (gtk_editable_get_text (GTK_EDITABLE (entry)));
+
+  if (url == NULL)
+    {
+      gtk_widget_add_css_class (GTK_WIDGET (entry), "error");
+      return;
+    }
+
+  state->picked (0, url, state->user_data);
+  adw_dialog_close (dialog);
+}
+
+static void
+server_dialog_on_custom_changed (AdwEntryRow *entry)
+{
+  gtk_widget_remove_css_class (GTK_WIDGET (entry), "error");
+}
+
 static void
 server_dialog_on_row_activated (GtkListBox *list,
                                 GtkListBoxRow *row,
@@ -55,7 +106,7 @@ server_dialog_on_row_activated (GtkListBox *list,
 {
   ServerDialogState *state = g_object_get_data (G_OBJECT (dialog), "bitrate-server-state");
 
-  state->picked (gtk_list_box_row_get_index (row), state->user_data);
+  state->picked (gtk_list_box_row_get_index (row), NULL, state->user_data);
   adw_dialog_close (dialog);
 }
 
@@ -63,6 +114,7 @@ void
 bitrate_show_server_dialog (GtkWindow *parent,
                             GListModel *names,
                             guint selected,
+                            const char *custom_url,
                             BitrateServerPicked picked,
                             gpointer user_data)
 {
@@ -71,6 +123,9 @@ bitrate_show_server_dialog (GtkWindow *parent,
   GtkWidget *toolbar = adw_toolbar_view_new ();
   GtkWidget *scroller = gtk_scrolled_window_new ();
   GtkWidget *list = gtk_list_box_new ();
+  GtkWidget *custom_list = gtk_list_box_new ();
+  GtkWidget *custom_row = adw_entry_row_new ();
+  GtkWidget *content = gtk_box_new (GTK_ORIENTATION_VERTICAL, 12);
   GtkWidget *search = gtk_search_entry_new ();
   GtkWidget *search_box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
 
@@ -95,11 +150,16 @@ bitrate_show_server_dialog (GtkWindow *parent,
       gtk_list_box_append (GTK_LIST_BOX (list), row);
     }
 
+  adw_preferences_row_set_title (ADW_PREFERENCES_ROW (custom_row), _ ("Custom server URL"));
+  adw_entry_row_set_show_apply_button (ADW_ENTRY_ROW (custom_row), TRUE);
+  if (custom_url != NULL)
+    gtk_editable_set_text (GTK_EDITABLE (custom_row), custom_url);
+
+  gtk_widget_add_css_class (custom_list, "boxed-list");
+  gtk_list_box_set_selection_mode (GTK_LIST_BOX (custom_list), GTK_SELECTION_NONE);
+  gtk_list_box_append (GTK_LIST_BOX (custom_list), custom_row);
+
   gtk_widget_add_css_class (list, "boxed-list");
-  gtk_widget_set_margin_top (list, 12);
-  gtk_widget_set_margin_bottom (list, 12);
-  gtk_widget_set_margin_start (list, 12);
-  gtk_widget_set_margin_end (list, 12);
   gtk_widget_set_valign (list, GTK_ALIGN_START);
   gtk_list_box_set_selection_mode (GTK_LIST_BOX (list), GTK_SELECTION_NONE);
   gtk_list_box_set_filter_func (GTK_LIST_BOX (list), server_dialog_filter_row, state, NULL);
@@ -110,7 +170,14 @@ bitrate_show_server_dialog (GtkWindow *parent,
   gtk_widget_set_margin_bottom (search, 6);
   gtk_box_append (GTK_BOX (search_box), search);
 
-  gtk_scrolled_window_set_child (GTK_SCROLLED_WINDOW (scroller), list);
+  gtk_widget_set_margin_top (content, 12);
+  gtk_widget_set_margin_bottom (content, 12);
+  gtk_widget_set_margin_start (content, 12);
+  gtk_widget_set_margin_end (content, 12);
+  gtk_box_append (GTK_BOX (content), custom_list);
+  gtk_box_append (GTK_BOX (content), list);
+
+  gtk_scrolled_window_set_child (GTK_SCROLLED_WINDOW (scroller), content);
   gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (scroller),
                                   GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
   gtk_widget_set_vexpand (scroller, TRUE);
@@ -127,6 +194,10 @@ bitrate_show_server_dialog (GtkWindow *parent,
   gtk_search_entry_set_key_capture_widget (GTK_SEARCH_ENTRY (search), GTK_WIDGET (dialog));
   g_signal_connect_swapped (search, "search-changed",
                             G_CALLBACK (server_dialog_on_search_changed), list);
+  g_signal_connect (custom_row, "apply",
+                    G_CALLBACK (server_dialog_on_custom_apply), dialog);
+  g_signal_connect (custom_row, "changed",
+                    G_CALLBACK (server_dialog_on_custom_changed), NULL);
   g_signal_connect (list, "row-activated",
                     G_CALLBACK (server_dialog_on_row_activated), dialog);
   g_object_set_data_full (G_OBJECT (dialog), "bitrate-server-state", state, g_free);

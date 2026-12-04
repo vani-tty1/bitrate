@@ -100,6 +100,9 @@ find_by_base (BitrateSpeedtest *self,
         return c;
     }
 
+  if (base != NULL && self->custom != NULL && g_strcmp0 (self->custom->base, base) == 0)
+    return self->custom;
+
   return NULL;
 }
 
@@ -781,6 +784,18 @@ bitrate_speedtest_load_servers (BitrateSpeedtest *self)
       if (!self->loaded[b])
         fetch_list (self, b, FALSE);
     }
+}
+
+void
+bitrate_speedtest_set_custom_server (BitrateSpeedtest *self,
+                                     const char *base)
+{
+  g_return_if_fail (BITRATE_IS_SPEEDTEST (self));
+
+  g_clear_pointer (&self->custom, bitrate_speedtest_candidate_free);
+
+  if (base != NULL && *base != '\0')
+    self->custom = candidate_new (BITRATE_BACKEND_LIBRESPEED, base, g_strdup (base), G_MAXUINT);
 }
 
 guint

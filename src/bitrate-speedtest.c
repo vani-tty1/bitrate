@@ -247,6 +247,7 @@ bitrate_speedtest_finalize (GObject *object)
   g_clear_pointer (&self->candidates, g_ptr_array_unref);
   g_clear_pointer (&self->servers, g_ptr_array_unref);
   g_free (self->preferred_base);
+  g_clear_pointer (&self->custom, bitrate_speedtest_candidate_free);
   g_clear_pointer (&self->rtts, g_array_unref);
   g_clear_pointer (&self->upload_blob, g_bytes_unref);
   g_free (self->server_name);

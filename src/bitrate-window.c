@@ -58,6 +58,7 @@ struct _BitrateWindow
   GSettings *settings;
   GtkStringList *server_names;
   guint server_selected;
+  char *custom_server;
   BitrateSpeedtest *test;
 };
 
@@ -99,6 +100,9 @@ on_export_clicked (BitrateWindow *self)
 static const char *
 selected_server_base (BitrateWindow *self)
 {
+  if (self->custom_server != NULL)
+    return self->custom_server;
+
   if (self->server_selected == 0)
     return NULL;
 
@@ -110,7 +114,9 @@ update_ready_server_label (BitrateWindow *self)
 {
   const char *name;
 
-  if (self->server_selected != 0)
+  if (self->custom_server != NULL)
+    name = self->custom_server;
+  else if (self->server_selected != 0)
     name = bitrate_speedtest_get_server_name_at (self->test, self->server_selected - 1);
   else
     name = bitrate_speedtest_get_best_server (self->test);
@@ -134,17 +140,24 @@ update_preload_spinner (BitrateWindow *self)
 static void
 update_server_row (BitrateWindow *self)
 {
-  const char *name = gtk_string_list_get_string (self->server_names, self->server_selected);
+  const char *name = self->custom_server != NULL
+                         ? self->custom_server
+                         : gtk_string_list_get_string (self->server_names, self->server_selected);
 
   adw_action_row_set_subtitle (self->server_row, name != NULL ? name : "");
 }
 
 static void
 on_server_picked (guint index,
+                  const char *custom_url,
                   gpointer user_data)
 {
   BitrateWindow *self = BITRATE_WINDOW (user_data);
   const char *base;
+
+  g_clear_pointer (&self->custom_server, g_free);
+  self->custom_server = g_strdup (custom_url);
+  bitrate_speedtest_set_custom_server (self->test, custom_url);
 
   self->server_selected = index;
   update_server_row (self);
@@ -159,7 +172,9 @@ static void
 on_server_row_activated (BitrateWindow *self)
 {
   bitrate_show_server_dialog (GTK_WINDOW (self), G_LIST_MODEL (self->server_names),
-                              self->server_selected, on_server_picked, self);
+                              self->custom_server != NULL ? G_MAXUINT : self->server_selected,
+                              self->custom_server,
+                              on_server_picked, self);
 }
 
 static void
@@ -203,6 +218,12 @@ on_servers_changed (BitrateSpeedtest *test,
       if (g_strcmp0 (bitrate_speedtest_get_server_base_at (test, i), saved) == 0)
         selected = i + 1;
     }
+
+  // a saved server that isn't in the list is one the user typed in
+  g_clear_pointer (&self->custom_server, g_free);
+  if (selected == 0 && saved[0] != '\0')
+    self->custom_server = g_strdup (saved);
+  bitrate_speedtest_set_custom_server (test, self->custom_server);
 
   g_clear_object (&self->server_names);
   self->server_names = g_steal_pointer (&model);
@@ -493,6 +514,7 @@ bitrate_window_dispose (GObject *object)
   g_clear_pointer (&self->trends, bitrate_trends_free);
   g_clear_object (&self->settings);
   g_clear_object (&self->server_names);
+  g_clear_pointer (&self->custom_server, g_free);
 
   G_OBJECT_CLASS (bitrate_window_parent_class)->dispose (object);
 }
@@ -573,6 +595,19 @@ bitrate_window_init (BitrateWindow *self)
 
     bitrate_speedtest_set_best_server_state (self->test, cached);
     update_ready_server_label (self);
+  }
+
+  {
+    g_autofree char *saved = g_settings_get_string (self->settings, "server");
+
+    if (saved[0] != '\0')
+      {
+        self->custom_server = g_steal_pointer (&saved);
+        bitrate_speedtest_set_custom_server (self->test, self->custom_server);
+        bitrate_speedtest_set_preferred_server (self->test, self->custom_server);
+        update_server_row (self);
+        update_ready_server_label (self);
+      }
   }
 
   bitrate_speedtest_load_servers (self->test);

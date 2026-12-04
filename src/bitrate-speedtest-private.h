@@ -67,6 +67,7 @@ struct _BitrateSpeedtest
   gboolean loaded[BITRATE_N_BACKENDS];
   int lists_pending;
   char *preferred_base;
+  Candidate *custom;
   int probes_pending;
 
   // best server, probed in the background so that Start can skip the lookup

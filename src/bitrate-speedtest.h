@@ -53,6 +53,10 @@ void bitrate_speedtest_cancel (BitrateSpeedtest *self);
 
 void bitrate_speedtest_load_servers (BitrateSpeedtest *self);
 void bitrate_speedtest_set_preferred_server (BitrateSpeedtest *self, const char *base);
+
+// A user-entered server that is not in the downloaded list. Pass NULL to forget it.
+// Select it afterwards with bitrate_speedtest_set_preferred_server().
+void bitrate_speedtest_set_custom_server (BitrateSpeedtest *self, const char *base);
 guint bitrate_speedtest_get_n_servers (BitrateSpeedtest *self);
 const char *bitrate_speedtest_get_server_name_at (BitrateSpeedtest *self, guint index);
 const char *bitrate_speedtest_get_server_base_at (BitrateSpeedtest *self, guint index);
