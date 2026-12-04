@@ -122,7 +122,7 @@ bitrate_application_about_action (GSimpleAction *action,
   adw_about_dialog_add_acknowledgement_section (ADW_ABOUT_DIALOG (dialog), "Special Thanks", acknowledgement);
   adw_about_dialog_set_debug_info_filename (ADW_ABOUT_DIALOG (dialog), "bitrate-debug.txt");
   adw_dialog_set_content_width (dialog, 400);
-  adw_dialog_set_content_height (dialog, 650);
+  adw_dialog_set_content_height (dialog, 675);
 
   adw_dialog_present (dialog, GTK_WIDGET (window));
 }

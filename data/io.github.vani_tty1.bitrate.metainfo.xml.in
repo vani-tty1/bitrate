@@ -14,14 +14,14 @@
     <name>Giovanni Rafanan</name>
   </developer>
 
-  <url type="homepage">https://vani-tty1.github.io/velocity/</url>
-  <url type="vcs-browser">https://github.com/vani-tty1/velocity</url>
-  <url type="bugtracker">https://github.com/vani-tty1/velocity/issues</url>
-  <url type="translate">https://github.com/vani-tty1/velocity/tree/main/po</url>
-  <url type="faq">https://github.com/vani-tty1/velocity/blob/main/README.md</url>
-  <url type="help">https://github.com/vani-tty1/velocity/discussions</url>
+  <url type="homepage">https://vani-tty1.github.io/bitrate/</url>
+  <url type="vcs-browser">https://github.com/vani-tty1/bitrate</url>
+  <url type="bugtracker">https://github.com/vani-tty1/bitrate/issues</url>
+  <url type="translate">https://github.com/vani-tty1/bitrate/tree/main/po</url>
+  <url type="faq">https://github.com/vani-tty1/bitrate/blob/main/README.md</url>
+  <url type="help">https://github.com/vani-tty1/bitrate/discussions</url>
   <url type="contact">https://github.com/vani-tty1</url>
-  <url type="contribute">https://github.com/vani-tty1/velocity/blob/main/CONTRIBUTING.md</url>
+  <url type="contribute">https://github.com/vani-tty1/bitrate/blob/main/CONTRIBUTING.md</url>
 
   <translation type="gettext">bitrate</translation>
   <launchable type="desktop-id">io.github.vani_tty1.bitrate.desktop</launchable>
@@ -55,8 +55,24 @@
 
   <releases>
 
+
+    <release version="0.6.0" date="2026-12-25">
+      <url type="details">https://github.com/vani-tty1/bitrate/releases/latest/</url>
+      <description translate="no">
+        <p>This is a stable release with the following changes: </p>
+        <ul>
+          <li>Added warning if testing on a metered network</li>
+          <li>Rename the app from Velocity to Bitrate</li>
+          <li>Added trends chart to the Result page</li>
+          <li>Allow use of a custom server in the server selection page</li>
+          <li>Reduced persistence time of background probed best server</li>
+        </ul>
+      </description>
+    </release>
+
+
     <release version="0.5.0" date="2026-11-27">
-      <url type="details">https://github.com/vani-tty1/velocity/releases/latest/</url>
+      <url type="details">https://github.com/vani-tty1/bitrate/releases/latest/</url>
       <description translate="no">
         <p>This is a stable release with the following changes: </p>
         <ul>
@@ -71,7 +87,7 @@
     </release>
 
     <release version="0.4.1" date="2026-11-15">
-      <url type="details">https://github.com/vani-tty1/velocity/releases/latest/</url>
+      <url type="details">https://github.com/vani-tty1/bitrate/releases/latest/</url>
       <description translate="no">
         <p>This is a stable release with following changes: </p>
         <ul>
@@ -83,7 +99,7 @@
     </release>
 
     <release version="0.4.0" date="2026-11-11">
-      <url type="details">https://github.com/vani-tty1/velocity/releases/latest/</url>
+      <url type="details">https://github.com/vani-tty1/bitrate/releases/latest/</url>
       <description translate="no">
         <p>This is a stable release with following changes: </p>
         <ul>
@@ -95,7 +111,7 @@
     </release>
 
     <release version="0.3.0" date="2026-11-08">
-      <url type="details">https://github.com/vani-tty1/velocity/releases/latest/</url>
+      <url type="details">https://github.com/vani-tty1/bitrate/releases/latest/</url>
       <description translate="no">
         <p>This is a stable release with following changes: </p>
         <ul>
@@ -107,7 +123,7 @@
     </release>
 
     <release version="0.2.0" date="2026-10-29">
-      <url type="details">https://github.com/vani-tty1/velocity/releases/latest/</url>
+      <url type="details">https://github.com/vani-tty1/bitrate/releases/latest/</url>
       <description translate="no">
         <p>This is a stable release with following changes: </p>
         <ul>
@@ -121,7 +137,7 @@
 
 
     <release version="0.1.0" date="2026-10-26">
-      <url type="details">https://github.com/vani-tty1/velocity/releases/latest/</url>
+      <url type="details">https://github.com/vani-tty1/bitrate/releases/latest/</url>
       <description translate="no">
         <p>This is a stable release with following changes: </p>
         <ul>
