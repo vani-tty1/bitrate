@@ -315,7 +315,7 @@ template $BitrateWindow: Adw.ApplicationWindow {
             name: "empty";
 
             child: Adw.StatusPage {
-              icon-name: "document-open-recent-symbolic";
+              icon-name: "network-no-route-symbolic";
               title: _("No Results Yet");
               description: _("Completed tests will appear here.");
             };
@@ -355,11 +355,13 @@ template $BitrateWindow: Adw.ApplicationWindow {
                       Adw.Toggle {
                         name: "speed";
                         label: _("Speed");
+                        icon-name: "starred-symbolic";
                       }
 
                       Adw.Toggle {
                         name: "ping";
                         label: _("Ping");
+                        icon-name: "network-transmit-receive-symbolic";
                       }
                     }
 
