@@ -2,6 +2,8 @@
 <img src="data/icons/hicolor/scalable/apps/io.github.vani_tty1.bitrate.svg" alt="bitrate logo" width="128"/>
 </div>
 
+[![GitHub Release](https://img.shields.io/github/v/release/vani-tty1/bitrate)](https://github.com/vani-tty1/bitrate/releases)
+
 [![Build Bundle](https://github.com/vani-tty1/bitrate/actions/workflows/flatbuild-build.yaml/badge.svg)](https://github.com/vani-tty1/velocity/actions/workflows/flatbuild-build.yaml)
 
 # bitrate
