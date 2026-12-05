@@ -1,17 +1,25 @@
 #!/usr/bin/env python3
 
+import argparse
 import os
-import sys
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-# Speed configuration
-TARGET_MBPS = 200  # Target speed cap in Mbps
-BYTES_PER_SEC = (TARGET_MBPS * 1_000_000) / 8
+BYTES_PER_SEC = 0
 
 BLOCK = os.urandom(1024 * 1024)
 CHUNK_SIZE = 1 << 16
+
+
+def throttle(done_bytes, start_time):
+    if not BYTES_PER_SEC:
+        return
+
+    expected_time = done_bytes / BYTES_PER_SEC
+    elapsed = time.perf_counter() - start_time
+    if expected_time > elapsed:
+        time.sleep(expected_time - elapsed)
 
 
 class SpeedtestHandler(BaseHTTPRequestHandler):
@@ -66,11 +74,7 @@ class SpeedtestHandler(BaseHTTPRequestHandler):
                     to_send = min(CHUNK_SIZE, total_bytes - sent)
                     self.wfile.write(BLOCK[:to_send])
                     sent += to_send
-
-                    expected_time = sent / BYTES_PER_SEC
-                    elapsed = time.perf_counter() - start_time
-                    if expected_time > elapsed:
-                        time.sleep(expected_time - elapsed)
+                    throttle(sent, start_time)
             except (BrokenPipeError, ConnectionResetError):
                 pass
             return
@@ -94,11 +98,7 @@ class SpeedtestHandler(BaseHTTPRequestHandler):
                     break
                 read_total += len(d)
                 left -= len(d)
-
-                expected_time = read_total / BYTES_PER_SEC
-                elapsed = time.perf_counter() - start_time
-                if expected_time > elapsed:
-                    time.sleep(expected_time - elapsed)
+                throttle(read_total, start_time)
 
             self.send_response(200)
             self._send_common_headers()
@@ -114,8 +114,15 @@ class FastThreadingHTTPServer(ThreadingHTTPServer):
 
 
 if __name__ == "__main__":
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
-    server = FastThreadingHTTPServer(("127.0.0.1", port), SpeedtestHandler)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("-p", "--port", type=int, default=8000)
+    parser.add_argument("-s", "--speed", type=float, default=200,
+                        help="speed cap in Mbps (0 = unlimited)")
+    args = parser.parse_args()
+
+    BYTES_PER_SEC = (args.speed * 1_000_000) / 8
+
+    server = FastThreadingHTTPServer(("127.0.0.1", args.port), SpeedtestHandler)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
