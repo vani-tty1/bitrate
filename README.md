@@ -17,7 +17,12 @@ workflow run in the [Github Actions](https://github.com/vani-tty1/bitrate/action
 
 ## Building from source
 
-You can use the bash script [`start.sh`](start.sh) for automatically building and launching it.
+```bash
+meson setup build -Dprofile=development
+meson compile -C build
+glib-compile-schemas --targetdir=build data
+GSETTINGS_SCHEMA_DIR=$PWD/build ./build/src/bitrate
+```
 
 For development you can point Bitrate at the mock server with
 `BITRATE_SERVER_URL` if the network is not available or is metered.

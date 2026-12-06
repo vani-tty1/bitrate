@@ -62,7 +62,7 @@ explaining the why.
 Common types are `feat`, `fix`, `build`, `docs`, `refactor` and `chore`.
 
 ```
-build: use the mock server in start.sh
+build: use the mock server in tests
 
 lets you test without a network connection
 ```
