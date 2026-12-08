@@ -18,7 +18,6 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-#include "bitrate-accent.h"
 #include "bitrate-gauge.h"
 #include <adwaita.h>
 #include <math.h>
@@ -65,7 +64,10 @@ on_max_setting_changed (GSettings *settings,
 static void
 update_accent (BitrateGauge *self)
 {
-  bitrate_accent_get_current (self->settings, &self->accent);
+  GdkRGBA *system = adw_style_manager_get_accent_color_rgba (adw_style_manager_get_default ());
+
+  self->accent = *system;
+  gdk_rgba_free (system);
   gtk_widget_queue_draw (GTK_WIDGET (self->area));
 }
 
@@ -73,14 +75,6 @@ static void
 on_accent_changed (AdwStyleManager *manager,
                    GParamSpec *pspec,
                    BitrateGauge *self)
-{
-  update_accent (self);
-}
-
-static void
-on_accent_setting_changed (GSettings *settings,
-                           const char *key,
-                           BitrateGauge *self)
 {
   update_accent (self);
 }
@@ -163,8 +157,6 @@ bitrate_gauge_new (GtkDrawingArea *area,
 
   g_signal_connect (settings, "changed::gauge-max",
                     G_CALLBACK (on_max_setting_changed), self);
-  g_signal_connect (settings, "changed::accent-color",
-                    G_CALLBACK (on_accent_setting_changed), self);
   g_signal_connect (adw_style_manager_get_default (), "notify::accent-color-rgba",
                     G_CALLBACK (on_accent_changed), self);
 

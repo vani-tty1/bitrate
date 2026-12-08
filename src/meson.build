@@ -10,7 +10,6 @@ blueprints = custom_target('blueprints',
 
 bitrate_sources = [
   'main.c',
-  'bitrate-accent.c',
   'bitrate-application.c',
   'bitrate-details-dialog.c',
   'bitrate-format.c',

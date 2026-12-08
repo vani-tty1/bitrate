@@ -18,7 +18,6 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-#include "bitrate-accent.h"
 #include "bitrate-application.h"
 #include "bitrate-preferences-dialog.h"
 #include "bitrate-window.h"
@@ -63,19 +62,11 @@ bitrate_application_activate (GApplication *app)
 }
 
 static void
-bitrate_application_startup (GApplication *app)
-{
-  G_APPLICATION_CLASS (bitrate_application_parent_class)->startup (app);
-  bitrate_accent_init ();
-}
-
-static void
 bitrate_application_class_init (BitrateApplicationClass *klass)
 {
   GApplicationClass *app_class = G_APPLICATION_CLASS (klass);
 
   app_class->activate = bitrate_application_activate;
-  app_class->startup = bitrate_application_startup;
 }
 
 static void

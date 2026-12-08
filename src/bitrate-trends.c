@@ -18,7 +18,6 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-#include "bitrate-accent.h"
 #include "bitrate-trends.h"
 #include <adwaita.h>
 #include <glib/gi18n.h>
@@ -842,7 +841,10 @@ on_progress (double value,
 static void
 update_accent (BitrateTrends *self)
 {
-  bitrate_accent_get_current (self->settings, &self->accent);
+  GdkRGBA *system = adw_style_manager_get_accent_color_rgba (adw_style_manager_get_default ());
+
+  self->accent = *system;
+  gdk_rgba_free (system);
   gtk_widget_queue_draw (GTK_WIDGET (self->area));
 }
 
@@ -909,8 +911,6 @@ bitrate_trends_new (GtkWidget *container,
   setup_controllers (self);
   gtk_drawing_area_set_draw_func (area, trends_draw, self, NULL);
 
-  g_signal_connect (settings, "changed::accent-color",
-                    G_CALLBACK (on_accent_changed), self);
   g_signal_connect (adw_style_manager_get_default (), "notify::accent-color-rgba",
                     G_CALLBACK (on_accent_changed), self);
 
