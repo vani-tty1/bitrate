@@ -67,6 +67,7 @@ bitrate_show_preferences_dialog (GtkWindow *parent)
   AdwDialog *dialog;
   GtkWidget *accent_reset_button;
   GtkWidget *gauge_row;
+  GtkWidget *duration_row;
   GSimpleActionGroup *actions;
   GSettings *settings;
 
@@ -90,6 +91,9 @@ bitrate_show_preferences_dialog (GtkWindow *parent)
   adw_combo_row_set_selected (ADW_COMBO_ROW (gauge_row),
                               gauge_preset_index (g_settings_get_int (settings, "gauge-max")));
   g_signal_connect (gauge_row, "notify::selected", G_CALLBACK (on_gauge_selected), settings);
+
+  duration_row = GTK_WIDGET (gtk_builder_get_object (builder, "duration_row"));
+  g_settings_bind (settings, "test-duration", duration_row, "value", G_SETTINGS_BIND_DEFAULT);
 
   g_object_set_data_full (G_OBJECT (dialog), "bitrate-preferences-settings",
                           settings, g_object_unref);

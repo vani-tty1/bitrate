@@ -26,6 +26,10 @@
 
 G_BEGIN_DECLS
 
+#define MIN_TEST_SECONDS 5
+#define DEFAULT_TEST_SECONDS 10
+#define MAX_TEST_SECONDS 30
+
 typedef struct
 {
   char *name;
@@ -86,6 +90,8 @@ struct _BitrateSpeedtest
   GArray *rtts;
   int ping_sent;
   guint ping_generation;
+
+  guint test_seconds;
 
   gint64 bytes;
   gint64 dl_bytes;

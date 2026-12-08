@@ -51,6 +51,9 @@ BitrateSpeedtest *bitrate_speedtest_new (void);
 void bitrate_speedtest_start (BitrateSpeedtest *self);
 void bitrate_speedtest_cancel (BitrateSpeedtest *self);
 
+// Seconds each of the download and upload phases runs. Clamped to 5-30.
+void bitrate_speedtest_set_test_duration (BitrateSpeedtest *self, guint seconds);
+
 void bitrate_speedtest_load_servers (BitrateSpeedtest *self);
 void bitrate_speedtest_set_preferred_server (BitrateSpeedtest *self, const char *base);
 

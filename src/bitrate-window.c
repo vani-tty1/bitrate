@@ -410,6 +410,8 @@ bitrate_window_run_test (BitrateWindow *self)
   gtk_label_set_label (self->jitter_value, "—");
   g_application_withdraw_notification (G_APPLICATION (gtk_window_get_application (GTK_WINDOW (self))),
                                        "test-finished");
+  bitrate_speedtest_set_test_duration (self->test,
+                                       g_settings_get_int (self->settings, "test-duration"));
   bitrate_speedtest_start (self->test);
 }
 

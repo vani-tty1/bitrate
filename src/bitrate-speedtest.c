@@ -304,8 +304,17 @@ bitrate_speedtest_init (BitrateSpeedtest *self)
   self->rtts = g_array_new (FALSE, FALSE, sizeof (double));
   self->phase = BITRATE_PHASE_IDLE;
   self->preload_enabled = TRUE;
+  self->test_seconds = DEFAULT_TEST_SECONDS;
 
   bitrate_speedtest_watch_network (self);
+}
+
+void
+bitrate_speedtest_set_test_duration (BitrateSpeedtest *self, guint seconds)
+{
+  g_return_if_fail (BITRATE_IS_SPEEDTEST (self));
+
+  self->test_seconds = CLAMP (seconds, MIN_TEST_SECONDS, MAX_TEST_SECONDS);
 }
 
 BitrateSpeedtest *

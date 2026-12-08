@@ -30,6 +30,22 @@ Adw.PreferencesDialog preferences_dialog {
     }
 
     Adw.PreferencesGroup {
+      title: _("Test");
+
+      Adw.SpinRow duration_row {
+        title: _("Test Duration");
+        subtitle: _("Seconds spent on each of the download and upload tests.");
+
+        adjustment: Gtk.Adjustment {
+          lower: 5;
+          upper: 30;
+          step-increment: 1;
+          value: 10;
+        };
+      }
+    }
+
+    Adw.PreferencesGroup {
       title: _("Appearance");
       description: _("Accent color for Bitrate only. Reset to follow the system.");
 

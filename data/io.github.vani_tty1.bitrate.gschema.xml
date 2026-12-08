@@ -21,6 +21,12 @@
 			<summary>Gauge maximum speed</summary>
 			<description>The top speed of the gauge in Mbit/s. Use a preset in the preferences that is close to your plan.</description>
 		</key>
+		<key name="test-duration" type="i">
+			<default>10</default>
+			<range min="5" max="30"/>
+			<summary>Test duration</summary>
+			<description>How long the download and upload phases each run, in seconds.</description>
+		</key>
 	</schema>
 </schemalist>
 

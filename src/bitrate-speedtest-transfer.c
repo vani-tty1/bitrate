@@ -26,7 +26,6 @@
 
 #define DL_STREAMS 4
 #define UL_STREAMS 3
-#define TEST_SECONDS 10.0
 #define WARMUP_SECONDS 1.5
 #define TICK_MS 200
 #define DL_CHUNK_MB 100
@@ -283,7 +282,7 @@ tick_cb (gpointer user_data)
 
   bitrate_speedtest_emit_progress (self, self->phase, self->smoothed);
 
-  if (elapsed >= TEST_SECONDS)
+  if (elapsed >= self->test_seconds)
     {
       // remove source by returning FALSE
       self->tick_id = 0;
