@@ -32,6 +32,8 @@ void bitrate_gauge_free (BitrateGauge *self);
 void bitrate_gauge_set_speed (BitrateGauge *self,
                               double mbps);
 void bitrate_gauge_reset (BitrateGauge *self);
+void bitrate_gauge_set_color (BitrateGauge *self,
+                              const char *color);
 
 G_END_DECLS
 

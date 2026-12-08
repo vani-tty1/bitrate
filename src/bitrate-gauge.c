@@ -30,6 +30,8 @@ struct _BitrateGauge
   GSettings *settings;
   AdwAnimation *animation;
   GdkRGBA accent;
+  GdkRGBA override;
+  gboolean has_override;
   double fraction;
   double max;
 };
@@ -107,7 +109,7 @@ gauge_draw (GtkDrawingArea *area,
 
   if (self->fraction > 0.002)
     {
-      gdk_cairo_set_source_rgba (cr, &self->accent);
+      gdk_cairo_set_source_rgba (cr, self->has_override ? &self->override : &self->accent);
       cairo_arc (cr, cx, cy, radius, start,
                  start + sweep * self->fraction);
       cairo_stroke (cr);
@@ -164,6 +166,15 @@ bitrate_gauge_new (GtkDrawingArea *area,
 }
 
 void
+bitrate_gauge_set_color (BitrateGauge *self,
+                         const char *color)
+{
+  // NULL goes back to the system accent
+  self->has_override = color != NULL && gdk_rgba_parse (&self->override, color);
+  gtk_widget_queue_draw (GTK_WIDGET (self->area));
+}
+
+void
 bitrate_gauge_free (BitrateGauge *self)
 {
   if (self == NULL)
@@ -190,3 +201,4 @@ bitrate_gauge_reset (BitrateGauge *self)
 {
   set_target (self, 0.0);
 }
+

@@ -307,10 +307,12 @@ on_phase_changed (BitrateSpeedtest *test,
                              bitrate_speedtest_get_server (test));
       gtk_label_set_label (self->speed_label, "0");
       gtk_label_set_label (self->unit_label, _ ("Mbit/s"));
+      bitrate_gauge_set_color (self->speed_gauge, NULL);
       bitrate_gauge_reset (self->speed_gauge);
       break;
     case BITRATE_PHASE_UPLOAD:
       status = _ ("Testing upload speed…");
+      bitrate_gauge_set_color (self->speed_gauge, "#E01B24");
       gtk_label_set_label (self->speed_label, "0");
       bitrate_gauge_reset (self->speed_gauge);
       {
@@ -430,7 +432,7 @@ bitrate_window_build_metered_content (void)
   GtkWidget *box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 12);
   GtkWidget *icon = gtk_image_new_from_icon_name ("dialog-warning-symbolic");
   GtkWidget *heading = gtk_label_new (_ ("Metered Connection"));
-  GtkWidget *body = gtk_label_new (_ ("You are on a metered network. A speed test can use a lot of data!."));
+  GtkWidget *body = gtk_label_new (_ ("You are on a metered network. A speed test can use a lot of data!"));
 
   gtk_image_set_pixel_size (GTK_IMAGE (icon), 48);
   gtk_widget_add_css_class (icon, "warning");
@@ -614,3 +616,4 @@ bitrate_window_init (BitrateWindow *self)
 
   bitrate_speedtest_load_servers (self->test);
 }
+
