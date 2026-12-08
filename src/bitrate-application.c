@@ -112,7 +112,7 @@ bitrate_application_about_action (GSimpleAction *action,
   adw_about_dialog_set_debug_info (ADW_ABOUT_DIALOG (dialog), debug_text);
   adw_about_dialog_add_acknowledgement_section (ADW_ABOUT_DIALOG (dialog), "Special Thanks", acknowledgement);
   adw_about_dialog_set_debug_info_filename (ADW_ABOUT_DIALOG (dialog), "bitrate-debug.txt");
-  adw_dialog_set_content_width (dialog, 400);
+  adw_dialog_set_content_width (dialog, 380);
   adw_dialog_set_content_height (dialog, 675);
 
   adw_dialog_present (dialog, GTK_WIDGET (window));
@@ -173,3 +173,4 @@ bitrate_application_init (BitrateApplication *self)
                                          "app.preferences",
                                          (const char *[]) { "<control>comma", NULL });
 }
+

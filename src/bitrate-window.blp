@@ -3,8 +3,8 @@ using Adw 1;
 
 template $BitrateWindow: Adw.ApplicationWindow {
   title: _("Bitrate");
-  default-width: 400;
-  default-height: 730;
+  default-width: 380;
+  default-height: 710;
 
   content: Adw.ToolbarView {
     [top]
@@ -31,7 +31,7 @@ template $BitrateWindow: Adw.ApplicationWindow {
 
         child: ScrolledWindow {
           hscrollbar-policy: never;
-          vscrollbar-policy: never;
+          vscrollbar-policy: automatic;
 
           child: Adw.Clamp {
             maximum-size: 480;
@@ -67,7 +67,7 @@ template $BitrateWindow: Adw.ApplicationWindow {
 
                 child: DrawingArea gauge {
                   content-width: 280;
-                  content-height: 280;
+                  content-height: 260;
                   accessible-role: img;
                 };
 
@@ -139,7 +139,7 @@ template $BitrateWindow: Adw.ApplicationWindow {
 
               Grid {
                 column-spacing: 8;
-                row-spacing: 8;
+                row-spacing: 6;
                 column-homogeneous: true;
                 row-homogeneous: true;
                 margin-top: 0;
@@ -446,6 +446,13 @@ menu primary_menu {
     item {
       label: _("_About Bitrate");
       action: "app.about";
+    }
+  }
+
+  section {
+    item {
+      label: _("Quit Bitrate");
+      action: "app.quit";
     }
   }
 }
