@@ -30,8 +30,8 @@
 // in there source code although I think I did a terrible job at drawing the graph
 #define PAD 24.0
 #define GAP 6.0
-#define TICK 7.0
-#define PLOT_TOP 28.0
+#define TICK 8.0
+#define PLOT_TOP 32.0
 
 typedef struct
 {
@@ -280,13 +280,12 @@ add_smooth (cairo_t *cr,
       guint d = MIN (i + 2, n - 1);
       double lo = MIN (ys[i], ys[i + 1]);
       double hi = MAX (ys[i], ys[i + 1]);
+      double c1x = CLAMP (xs[i] + (xs[i + 1] - xs[a]) / 6.0, xs[i], xs[i + 1]);
+      double c2x = CLAMP (xs[i + 1] - (xs[d] - xs[i]) / 6.0, xs[i], xs[i + 1]);
       double c1y = CLAMP (ys[i] + (ys[i + 1] - ys[a]) / 6.0, lo, hi);
       double c2y = CLAMP (ys[i + 1] - (ys[d] - ys[i]) / 6.0, lo, hi);
 
-      cairo_curve_to (cr,
-                      xs[i] + (xs[i + 1] - xs[a]) / 6.0, c1y,
-                      xs[i + 1] - (xs[d] - xs[i]) / 6.0, c2y,
-                      xs[i + 1], ys[i + 1]);
+      cairo_curve_to (cr, c1x, c1y, c2x, c2y, xs[i + 1], ys[i + 1]);
     }
 }
 
