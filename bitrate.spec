@@ -33,7 +33,7 @@ A speedtest app using librespeed servers.
 %check
 %meson_test
 
-%files -f %{name}.lang
+%files
 %license COPYING
 %doc README.md
 %{_bindir}/bitrate
