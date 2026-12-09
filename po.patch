@@ -1,0 +1,13 @@
+diff --git a/bitrate.spec b/bitrate.spec
+index 61a15b0..130061d 100644
+--- a/bitrate.spec
++++ b/bitrate.spec
+@@ -33,7 +33,7 @@ A speedtest app using librespeed servers.
+ %check
+ %meson_test
+ 
+-%files
++%files -f %{name}.lang
+ %license COPYING
+ %doc README.md
+ %{_bindir}/bitrate
