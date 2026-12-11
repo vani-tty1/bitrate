@@ -317,6 +317,21 @@ bitrate_speedtest_set_test_duration (BitrateSpeedtest *self, guint seconds)
   self->test_seconds = CLAMP (seconds, MIN_TEST_SECONDS, MAX_TEST_SECONDS);
 }
 
+void
+bitrate_speedtest_set_skip_phases (BitrateSpeedtest *self,
+                                   gboolean skip_download,
+                                   gboolean skip_upload)
+{
+  g_return_if_fail (BITRATE_IS_SPEEDTEST (self));
+
+  // a test with nothing to transfer makes no sense
+  if (skip_download && skip_upload)
+    skip_download = FALSE;
+
+  self->skip_download = skip_download;
+  self->skip_upload = skip_upload;
+}
+
 BitrateSpeedtest *
 bitrate_speedtest_new (void)
 {

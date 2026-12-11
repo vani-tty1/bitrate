@@ -253,6 +253,13 @@ set_live_value (BitrateWindow *self,
   bitrate_gauge_set_speed (self->speed_gauge, value);
 }
 
+// a skipped phase has no result
+static char *
+format_mbps_or_dash (double mbps)
+{
+  return mbps > 0 ? bitrate_format_mbps (mbps) : g_strdup ("—");
+}
+
 static void
 notify_finished (BitrateWindow *self)
 {
@@ -268,8 +275,8 @@ notify_finished (BitrateWindow *self)
   if (app == NULL || gtk_window_is_active (GTK_WINDOW (self)))
     return;
 
-  d = bitrate_format_mbps (bitrate_speedtest_get_download (self->test));
-  u = bitrate_format_mbps (bitrate_speedtest_get_upload (self->test));
+  d = format_mbps_or_dash (bitrate_speedtest_get_download (self->test));
+  u = format_mbps_or_dash (bitrate_speedtest_get_upload (self->test));
   p = bitrate_format_ms (bitrate_speedtest_get_ping (self->test), TRUE);
   body = g_strdup_printf (_ ("Download %s · Upload %s · Ping %s"), d, u, p);
 
@@ -316,15 +323,17 @@ on_phase_changed (BitrateSpeedtest *test,
       gtk_label_set_label (self->speed_label, "0");
       bitrate_gauge_reset (self->speed_gauge);
       {
-        g_autofree char *d = bitrate_format_mbps (bitrate_speedtest_get_download (test));
+        g_autofree char *d = format_mbps_or_dash (bitrate_speedtest_get_download (test));
 
         gtk_label_set_label (self->download_value, d);
       }
       break;
     case BITRATE_PHASE_DONE:
       {
-        g_autofree char *u = bitrate_format_mbps (bitrate_speedtest_get_upload (test));
+        g_autofree char *d = format_mbps_or_dash (bitrate_speedtest_get_download (test));
+        g_autofree char *u = format_mbps_or_dash (bitrate_speedtest_get_upload (test));
 
+        gtk_label_set_label (self->download_value, d);
         gtk_label_set_label (self->upload_value, u);
       }
       bitrate_history_add_result (self->history, self->test);
@@ -414,6 +423,9 @@ bitrate_window_run_test (BitrateWindow *self)
                                        "test-finished");
   bitrate_speedtest_set_test_duration (self->test,
                                        g_settings_get_int (self->settings, "test-duration"));
+  bitrate_speedtest_set_skip_phases (self->test,
+                                     g_settings_get_boolean (self->settings, "skip-download"),
+                                     g_settings_get_boolean (self->settings, "skip-upload"));
   bitrate_speedtest_start (self->test);
 }
 

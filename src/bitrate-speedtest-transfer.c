@@ -244,15 +244,21 @@ finish_transfer (BitrateSpeedtest *self)
     {
       self->dl_bytes = self->bytes;
       self->download = mbps;
-      bitrate_speedtest_start_transfer (self, BITRATE_PHASE_UPLOAD);
+
+      if (!self->skip_upload)
+        {
+          bitrate_speedtest_start_transfer (self, BITRATE_PHASE_UPLOAD);
+          return;
+        }
     }
   else
     {
       self->ul_bytes = self->bytes;
       self->upload = mbps;
-      bitrate_speedtest_set_phase (self, BITRATE_PHASE_DONE);
-      bitrate_speedtest_emit_finished (self);
     }
+
+  bitrate_speedtest_set_phase (self, BITRATE_PHASE_DONE);
+  bitrate_speedtest_emit_finished (self);
 }
 
 static gboolean

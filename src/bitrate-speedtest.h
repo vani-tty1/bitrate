@@ -54,6 +54,9 @@ void bitrate_speedtest_cancel (BitrateSpeedtest *self);
 // Seconds each of the download and upload phases runs. Clamped to 5-30.
 void bitrate_speedtest_set_test_duration (BitrateSpeedtest *self, guint seconds);
 
+// Skip the download and/or upload phase. Skipping both is ignored, download still runs.
+void bitrate_speedtest_set_skip_phases (BitrateSpeedtest *self, gboolean skip_download, gboolean skip_upload);
+
 void bitrate_speedtest_load_servers (BitrateSpeedtest *self);
 void bitrate_speedtest_set_preferred_server (BitrateSpeedtest *self, const char *base);
 

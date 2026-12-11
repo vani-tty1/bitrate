@@ -137,5 +137,6 @@ bitrate_speedtest_start_ping (BitrateSpeedtest *self)
 
   // ping runs in the background, the download starts right away
   ping_next (self);
-  bitrate_speedtest_start_transfer (self, BITRATE_PHASE_DOWNLOAD);
+  bitrate_speedtest_start_transfer (self, self->skip_download ? BITRATE_PHASE_UPLOAD
+                                                              : BITRATE_PHASE_DOWNLOAD);
 }

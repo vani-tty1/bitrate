@@ -22,6 +22,14 @@
 			<summary>Test duration</summary>
 			<description>How long the download and upload phases each run, in seconds.</description>
 		</key>
+		<key name="skip-download" type="b">
+			<default>false</default>
+			<summary>Skip download test</summary>
+		</key>
+		<key name="skip-upload" type="b">
+			<default>false</default>
+			<summary>Skip upload test</summary>
+		</key>
 	</schema>
 </schemalist>
 

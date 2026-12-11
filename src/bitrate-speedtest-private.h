@@ -92,6 +92,8 @@ struct _BitrateSpeedtest
   guint ping_generation;
 
   guint test_seconds;
+  gboolean skip_download;
+  gboolean skip_upload;
 
   gint64 bytes;
   gint64 dl_bytes;

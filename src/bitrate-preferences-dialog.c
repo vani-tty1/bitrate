@@ -46,6 +46,17 @@ on_gauge_selected (AdwComboRow *row, GParamSpec *pspec, GSettings *settings)
     g_settings_set_int (settings, "gauge-max", gauge_presets[selected]);
 }
 
+static void
+on_skip_changed (GSettings *settings, const char *key, gpointer user_data)
+{
+  gboolean is_download = g_strcmp0 (key, "skip-download") == 0;
+
+  // never allow both, turn the other one off
+  if (g_settings_get_boolean (settings, "skip-download") &&
+      g_settings_get_boolean (settings, "skip-upload"))
+    g_settings_set_boolean (settings, is_download ? "skip-upload" : "skip-download", FALSE);
+}
+
 void
 bitrate_show_preferences_dialog (GtkWindow *parent)
 {
@@ -53,6 +64,8 @@ bitrate_show_preferences_dialog (GtkWindow *parent)
   AdwDialog *dialog;
   GtkWidget *gauge_row;
   GtkWidget *duration_row;
+  GtkWidget *skip_download_row;
+  GtkWidget *skip_upload_row;
   GSettings *settings;
 
   builder = gtk_builder_new_from_resource ("/io/github/vani_tty1/bitrate/preferences-dialog.ui");
@@ -67,6 +80,13 @@ bitrate_show_preferences_dialog (GtkWindow *parent)
 
   duration_row = GTK_WIDGET (gtk_builder_get_object (builder, "duration_row"));
   g_settings_bind (settings, "test-duration", duration_row, "value", G_SETTINGS_BIND_DEFAULT);
+
+  skip_download_row = GTK_WIDGET (gtk_builder_get_object (builder, "skip_download_row"));
+  skip_upload_row = GTK_WIDGET (gtk_builder_get_object (builder, "skip_upload_row"));
+  g_settings_bind (settings, "skip-download", skip_download_row, "active", G_SETTINGS_BIND_DEFAULT);
+  g_settings_bind (settings, "skip-upload", skip_upload_row, "active", G_SETTINGS_BIND_DEFAULT);
+  g_signal_connect (settings, "changed::skip-download", G_CALLBACK (on_skip_changed), NULL);
+  g_signal_connect (settings, "changed::skip-upload", G_CALLBACK (on_skip_changed), NULL);
 
   g_object_set_data_full (G_OBJECT (dialog), "bitrate-preferences-settings",
                           settings, g_object_unref);
