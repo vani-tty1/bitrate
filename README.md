@@ -3,8 +3,8 @@
 </div>
 
 [![GitHub Release](https://img.shields.io/github/v/release/vani-tty1/bitrate)](https://github.com/vani-tty1/bitrate/releases)
-
-[![Build Bundle](https://github.com/vani-tty1/bitrate/actions/workflows/flatbuild-build.yaml/badge.svg)](https://github.com/vani-tty1/velocity/actions/workflows/flatbuild-build.yaml)
+[![Build Bundle](https://github.com/vani-tty1/bitrate/actions/workflows/build-ci.yaml/badge.svg)](https://github.com/vani-tty1/bitrate/actions/workflows/build-ci.yaml)
+[![Copr build status](https://copr.fedorainfracloud.org/coprs/vaniiiiii/bitrate/package/bitrate/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/vaniiiiii/bitrate/package/bitrate/)
 
 # bitrate
 
@@ -12,8 +12,12 @@ A speedtest app using [librespeed](https://librespeed.org/) servers.
 
 ## Install
 
->NOTE: You can install the latest build via the artifacts in the latest
-workflow run in the [Github Actions](https://github.com/vani-tty1/bitrate/actions) page
+>NOTE: To try the latest build, download the Flatpak bundle from the artifacts of the most recent 
+successful run on the[Github Actions](https://github.com/vani-tty1/bitrate/actions) page.
+
+### Other packaging formats
+
+[![Packaging status](https://repology.org/badge/vertical-allrepos/bitrate.svg)](https://repology.org/project/bitrate/versions)
 
 ## Building from source
 
@@ -24,12 +28,10 @@ glib-compile-schemas --targetdir=build data
 GSETTINGS_SCHEMA_DIR=$PWD/build ./build/src/bitrate
 ```
 
-For development you can point Bitrate at the mock server with
-`BITRATE_SERVER_URL` if the network is not available or is metered.
-`build-aux/mock-librespeed.py` is a local stand-in.
-
-To test against your own LibreSpeed server, enter its URL under
-**Server → Custom server URL**.
+To test without a network connection, run the local stand-in
+`build-aux/mock-librespeed.py` and enter its URL (http://127.0.0.1:8000) under
+**Server → Custom server URL**. The same field works for any
+LibreSpeed server you want to test against.
 
 ## License
 
