@@ -2,7 +2,7 @@
 Name=Bitrate
 Comment=Test your internet speed
 Exec=bitrate
-Icon=io.github.vani_tty1.bitrate
+Icon=@APP_ID@
 Terminal=false
 Type=Application
 Categories=Utility;Network;

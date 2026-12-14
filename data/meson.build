@@ -1,6 +1,14 @@
-desktop_file = i18n.merge_file(
+app_id_substitution = configuration_data({'APP_ID': app_id})
+
+desktop_file_template = configure_file(
         input: 'io.github.vani_tty1.bitrate.desktop.in',
-       output: 'io.github.vani_tty1.bitrate.desktop',
+       output: '@0@.desktop.in'.format(app_id),
+configuration: app_id_substitution
+)
+
+desktop_file = i18n.merge_file(
+        input: desktop_file_template,
+       output: '@0@.desktop'.format(app_id),
          type: 'desktop',
        po_dir: '../po',
       install: true,
@@ -34,11 +42,11 @@ test('Validate schema file',
      args: ['--strict', '--dry-run', meson.current_source_dir()])
 
 
-service_conf = configuration_data()
+service_conf = configuration_data({'APP_ID': app_id})
 service_conf.set('bindir', get_option('prefix') / get_option('bindir'))
 configure_file(
   input: 'io.github.vani_tty1.bitrate.service.in',
-  output: 'io.github.vani_tty1.bitrate.service',
+  output: '@0@.service'.format(app_id),
   configuration: service_conf,
   install_dir: get_option('datadir') / 'dbus-1' / 'services'
 )
