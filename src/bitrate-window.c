@@ -319,7 +319,7 @@ on_phase_changed (BitrateSpeedtest *test,
       break;
     case BITRATE_PHASE_UPLOAD:
       status = _ ("Testing upload speed…");
-      bitrate_gauge_set_color (self->speed_gauge, "#E01B24");
+      bitrate_gauge_set_color (self->speed_gauge, "#9141AC");
       gtk_label_set_label (self->speed_label, "0");
       bitrate_gauge_reset (self->speed_gauge);
       {
