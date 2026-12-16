@@ -129,14 +129,20 @@ ping_next (BitrateSpeedtest *self)
 }
 
 void
-bitrate_speedtest_start_ping (BitrateSpeedtest *self)
+bitrate_speedtest_measure_ping (BitrateSpeedtest *self)
 {
   g_array_set_size (self->rtts, 0);
   self->ping_sent = 0;
   self->ping_generation++;
 
-  // ping runs in the background, the download starts right away
   ping_next (self);
+}
+
+void
+bitrate_speedtest_start_ping (BitrateSpeedtest *self)
+{
+  // ping runs in the background, the download starts right away
+  bitrate_speedtest_measure_ping (self);
   bitrate_speedtest_start_transfer (self, self->skip_download ? BITRATE_PHASE_UPLOAD
                                                               : BITRATE_PHASE_DOWNLOAD);
 }

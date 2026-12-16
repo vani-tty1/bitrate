@@ -139,7 +139,11 @@ void bitrate_speedtest_invalidate_best_server (BitrateSpeedtest *self);
 void bitrate_speedtest_watch_network (BitrateSpeedtest *self);
 
 // latency and jitter measurement, runs alongside the download
+void bitrate_speedtest_measure_ping (BitrateSpeedtest *self);
 void bitrate_speedtest_start_ping (BitrateSpeedtest *self);
+
+// ping the selected server between tests, so the connection is warm before Start
+void bitrate_speedtest_ping_selected_server (BitrateSpeedtest *self);
 
 // download/upload streams
 void bitrate_speedtest_start_transfer (BitrateSpeedtest *self,

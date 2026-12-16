@@ -179,6 +179,25 @@ preload_wanted (BitrateSpeedtest *self)
          self->candidates->len > 0;
 }
 
+void
+bitrate_speedtest_ping_selected_server (BitrateSpeedtest *self)
+{
+  Candidate *server = find_by_base (self, self->preferred_base);
+
+  if (server == NULL && best_server_is_fresh (self))
+    server = self->best_cached;
+
+  if (server == NULL || !test_is_idle (self) || !self->preload_enabled ||
+      g_network_monitor_get_network_metered (g_network_monitor_get_default ()))
+    return;
+
+  // a background probe would compete with the ping and inflate its latency
+  bitrate_speedtest_cancel_preload (self);
+
+  use_candidate (self, server);
+  bitrate_speedtest_measure_ping (self);
+}
+
 typedef struct
 {
   BitrateSpeedtest *self;
@@ -268,7 +287,11 @@ preload_finished (BitrateSpeedtest *self)
   bitrate_speedtest_emit_preload_changed (self);
 
   if (!waiting)
-    return;
+    {
+      if (best != NULL)
+        bitrate_speedtest_ping_selected_server (self);
+      return;
+    }
 
   if (best == NULL)
     {

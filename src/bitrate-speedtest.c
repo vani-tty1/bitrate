@@ -174,6 +174,10 @@ bitrate_speedtest_set_preferred_server (BitrateSpeedtest *self,
 
   if (was_set && self->preferred_base == NULL)
     bitrate_speedtest_preload_best_server (self);
+
+  // picking a server pings it right away, automatic mode pings the cached best
+  // one now, or the fresh best one once the background probe finishes
+  bitrate_speedtest_ping_selected_server (self);
 }
 
 void

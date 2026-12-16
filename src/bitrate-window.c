@@ -398,6 +398,12 @@ on_ping_finished (BitrateSpeedtest *test,
   g_autofree char *j = g_strdup_printf (_ ("%.1f ms"),
                                         bitrate_speedtest_get_jitter (test));
 
+  // a ping measured before Start is not shown, only the one of a running test
+  if (bitrate_speedtest_get_phase (test) == BITRATE_PHASE_IDLE ||
+      bitrate_speedtest_get_phase (test) == BITRATE_PHASE_DONE ||
+      bitrate_speedtest_get_phase (test) == BITRATE_PHASE_FAILED)
+    return;
+
   gtk_label_set_label (self->ping_value, p);
   gtk_label_set_label (self->jitter_value, j);
 }
