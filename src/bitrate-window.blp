@@ -315,7 +315,7 @@ template $BitrateWindow: Adw.ApplicationWindow {
             name: "empty";
 
             child: Adw.StatusPage {
-              icon-name: "network-no-route-symbolic";
+              icon-name: "document-open-recent-symbolic";
               title: _("No Results Yet");
               description: _("Completed tests will appear here.");
             };
@@ -355,7 +355,7 @@ template $BitrateWindow: Adw.ApplicationWindow {
                       Adw.Toggle {
                         name: "speed";
                         label: _("Speed");
-                        icon-name: "starred-symbolic";
+                        icon-name: "rocket-symbolic";
                       }
 
                       Adw.Toggle {
@@ -388,7 +388,13 @@ template $BitrateWindow: Adw.ApplicationWindow {
                     spacing: 12;
 
                     Button {
-                      label: _("Clear");
+                      tooltip-text: _("Delete All");
+
+                      child: Adw.ButtonContent {
+                        label: _("Clear");
+                        icon-name: "user-trash-symbolic";
+                      };
+
                       clicked => $on_clear_clicked() swapped;
 
                       styles [
@@ -398,7 +404,11 @@ template $BitrateWindow: Adw.ApplicationWindow {
                     }
 
                     Button {
-                      label: _("Export");
+                      child: Adw.ButtonContent {
+                        label: _("Export");
+                        icon-name: "document-send-symbolic";
+                      };
+
                       clicked => $on_export_clicked() swapped;
 
                       styles [
