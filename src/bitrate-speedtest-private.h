@@ -61,6 +61,9 @@ struct _BitrateSpeedtest
   char *ping_path;
   BitrateBackend backend;
 
+  // public IP address of this machine, as reported by the server
+  char *ip;
+
   double ping;
   double jitter;
   double download;

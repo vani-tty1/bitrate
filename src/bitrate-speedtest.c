@@ -154,6 +154,7 @@ bitrate_speedtest_start (BitrateSpeedtest *self)
   self->ping = self->jitter = self->download = self->upload = 0.0;
   self->dl_bytes = self->ul_bytes = 0;
   g_clear_pointer (&self->server_name, g_free);
+  g_clear_pointer (&self->ip, g_free);
   self->run_cancellable = g_cancellable_new ();
 
   bitrate_speedtest_select_server (self);
@@ -203,6 +204,11 @@ const char *
 bitrate_speedtest_get_server (BitrateSpeedtest *self)
 {
   return self->server_name;
+}
+const char *
+bitrate_speedtest_get_ip (BitrateSpeedtest *self)
+{
+  return self->ip;
 }
 double
 bitrate_speedtest_get_ping (BitrateSpeedtest *self)
@@ -255,6 +261,7 @@ bitrate_speedtest_finalize (GObject *object)
   g_clear_pointer (&self->rtts, g_array_unref);
   g_clear_pointer (&self->upload_blob, g_bytes_unref);
   g_free (self->server_name);
+  g_free (self->ip);
   g_free (self->base);
   g_free (self->dl_path);
   g_free (self->ul_path);
@@ -355,3 +362,4 @@ bitrate_speedtest_get_data_used (BitrateSpeedtest *self)
 
   return self->dl_bytes + self->ul_bytes;
 }
+

@@ -268,11 +268,15 @@ bitrate_history_add_result (BitrateHistory *self,
                             BitrateSpeedtest *test)
 {
   const char *server = bitrate_speedtest_get_server (test);
+  const char *ip = bitrate_speedtest_get_ip (test);
   JsonObject *entry = json_object_new ();
   GtkListBoxRow *old;
 
   json_object_set_int_member (entry, "timestamp", g_get_real_time () / G_USEC_PER_SEC);
   json_object_set_string_member (entry, "server", server != NULL ? server : "");
+
+  if (ip != NULL)
+    json_object_set_string_member (entry, "ip", ip);
   json_object_set_double_member (entry, "download", bitrate_speedtest_get_download (test));
   json_object_set_double_member (entry, "upload", bitrate_speedtest_get_upload (test));
   json_object_set_double_member (entry, "ping", bitrate_speedtest_get_ping (test));
@@ -333,3 +337,4 @@ bitrate_history_export (BitrateHistory *self)
   gtk_file_dialog_set_initial_name (dialog, "speedtest-results.json");
   gtk_file_dialog_save (dialog, self->window, NULL, on_export_finished, self);
 }
+
