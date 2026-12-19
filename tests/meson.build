@@ -19,3 +19,16 @@ test('Test engine', test_engine,
   protocol: 'tap',
   timeout: 60,
 )
+
+test_format = executable('test-format',
+  [
+    'format-tests.c',
+    '../src/bitrate-format.c',
+  ],
+  include_directories: include_directories('../src'),
+  dependencies: dependency('glib-2.0'),
+)
+
+test('Test format', test_format,
+  protocol: 'tap',
+)
