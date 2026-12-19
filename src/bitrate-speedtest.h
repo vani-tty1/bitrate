@@ -82,6 +82,9 @@ void bitrate_speedtest_set_best_server_state (BitrateSpeedtest *self, GVariant *
 
 BitratePhase bitrate_speedtest_get_phase (BitrateSpeedtest *self);
 const char *bitrate_speedtest_get_server (BitrateSpeedtest *self);
+
+// Public IP address as reported by the server, or NULL if it could not be read.
+const char *bitrate_speedtest_get_ip (BitrateSpeedtest *self);
 double bitrate_speedtest_get_ping (BitrateSpeedtest *self);
 double bitrate_speedtest_get_jitter (BitrateSpeedtest *self);
 double bitrate_speedtest_get_download (BitrateSpeedtest *self);

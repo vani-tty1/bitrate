@@ -72,6 +72,12 @@ details_fill_group (AdwPreferencesGroup *group,
   details_add_row (group, _ ("Date"), when);
   details_add_row (group, _ ("Server"),
                    server[0] != '\0' ? server : _ ("Unknown"));
+
+  // older history entries were saved without an IP address
+  if (json_object_has_member (entry, "ip"))
+    details_add_row (group, _ ("IP Address"),
+                     json_object_get_string_member (entry, "ip"));
+
   details_add_row (group, _ ("Download"), d);
   details_add_row (group, _ ("Upload"), u);
   details_add_row (group, _ ("Ping"), p);

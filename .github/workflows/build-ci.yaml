@@ -24,7 +24,7 @@ jobs:
 
 
   flatpak:
-    name: "Release config"
+    name: "Build"
     needs: lint
     container:
       image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51

@@ -18,11 +18,14 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+#include <json-glib/json-glib.h>
 #include <math.h>
+#include <string.h>
 
 #include "bitrate-speedtest-private.h"
 
 #define PING_SAMPLES 10
+#define MAX_IP_REPLY_LENGTH 4096
 
 static int
 compare_double (gconstpointer a,
@@ -101,6 +104,77 @@ ping_done_cb (GObject *source,
   g_object_unref (self);
 }
 
+typedef struct
+{
+  BitrateSpeedtest *self;
+  guint generation;
+} IpCtx;
+
+static char *
+parse_ip_reply (const char *data,
+                gsize size)
+{
+  g_autoptr (JsonParser) parser = json_parser_new ();
+  g_autofree char *text = NULL;
+  JsonNode *root;
+  char *end;
+
+  if (json_parser_load_from_data (parser, data, (gssize) size, NULL) &&
+      (root = json_parser_get_root (parser)) != NULL &&
+      JSON_NODE_HOLDS_OBJECT (root))
+    text = g_strdup (json_object_get_string_member_with_default (json_node_get_object (root),
+                                                                 "processedString", ""));
+  else
+    text = g_strndup (data, size);
+
+  g_strstrip (text);
+  end = strpbrk (text, " \t\r\n");
+  if (end != NULL)
+    *end = '\0';
+
+  return g_hostname_is_ip_address (text) ? g_steal_pointer (&text) : NULL;
+}
+
+static void
+ip_done_cb (GObject *source,
+            GAsyncResult *res,
+            gpointer user_data)
+{
+  IpCtx *ctx = user_data;
+  BitrateSpeedtest *self = ctx->self;
+  g_autoptr (GBytes) body = soup_session_send_and_read_finish (SOUP_SESSION (source), res, NULL);
+  gboolean stale = (ctx->generation != self->generation);
+  gsize size = body != NULL ? g_bytes_get_size (body) : 0;
+
+  if (!stale && size > 0 && size < MAX_IP_REPLY_LENGTH)
+    {
+      char *ip = parse_ip_reply (g_bytes_get_data (body, NULL), size);
+
+      if (ip != NULL)
+        {
+          g_free (self->ip);
+          self->ip = ip;
+        }
+    }
+
+  g_free (ctx);
+  g_object_unref (self);
+}
+
+static void
+fetch_ip (BitrateSpeedtest *self)
+{
+  IpCtx *ctx = g_new0 (IpCtx, 1);
+  g_autofree char *url = bitrate_speedtest_build_url (self, "getIP.php", NULL);
+  g_autoptr (SoupMessage) msg = soup_message_new (SOUP_METHOD_GET, url);
+
+  ctx->self = g_object_ref (self);
+  ctx->generation = self->generation;
+
+  soup_session_send_and_read_async (self->session, msg, G_PRIORITY_DEFAULT,
+                                    self->run_cancellable, ip_done_cb, ctx);
+}
+
 static void
 ping_next (BitrateSpeedtest *self)
 {
@@ -113,6 +187,9 @@ ping_next (BitrateSpeedtest *self)
       ping_finish (self);
       return;
     }
+
+  if (self->ping_sent == 0)
+    fetch_ip (self);
 
   p = g_new0 (PingCtx, 1);
   url = bitrate_speedtest_build_url (self, self->ping_path, NULL);
@@ -146,3 +223,4 @@ bitrate_speedtest_start_ping (BitrateSpeedtest *self)
   bitrate_speedtest_start_transfer (self, self->skip_download ? BITRATE_PHASE_UPLOAD
                                                               : BITRATE_PHASE_DOWNLOAD);
 }
+
