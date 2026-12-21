@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" xmlns:bx="https://boxy-svg.com">
   <title>Bitrate</title>
   <defs>
     <linearGradient id="base" x1="8" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse">
@@ -14,66 +14,41 @@
       <stop offset="0" stop-color="#474154"/>
       <stop offset="1" stop-color="#2c2737"/>
     </radialGradient>
-    <linearGradient gradientUnits="userSpaceOnUse" x1="47" y1="51" x2="47" y2="51" id="gradient-0" spreadMethod="pad">
-      <stop offset="0" style="stop-color: #bada55"/>
-      <stop offset="1" style="stop-color: rgb(119, 118, 123);"/>
+    <linearGradient gradientUnits="userSpaceOnUse" x1="-74.378" y1="22.626" x2="-74.378" y2="128.533" id="gradient-0" gradientTransform="matrix(0.99262, -0.112791, 0.066779, 0.557777, -24.274927, 23.251369)">
+      <stop offset="0" style="stop-color: rgb(246, 245, 244)"/>
+      <stop offset="1" style="stop-color: rgb(54.899% 54.546% 54.193%)"/>
     </linearGradient>
-    <linearGradient gradientUnits="userSpaceOnUse" x1="42" y1="64" x2="42" y2="64" id="gradient-1">
-      <stop offset="0" style="stop-color: #bada55"/>
-      <stop offset="1" style="stop-color: rgb(119, 118, 123);"/>
+    <rect x="4.3671875" y="405.60156" width="293.75391" height="157.21484" id="rect1230"/>
+    <rect x="4.3671875" y="405.60156" width="293.75391" height="157.21484" id="rect409"/>
+    <rect x="4.3671875" y="405.60156" width="293.75391" height="157.21484" id="rect1230-3"/>
+    <rect x="4.3671875" y="405.60156" width="293.75391" height="157.21484" id="rect523"/>
+    <bx:export>
+      <bx:file format="svg" path="Bitrate.svg"/>
+      <bx:file format="svg" href="#rect1722"/>
+    </bx:export>
+    <linearGradient gradientUnits="userSpaceOnUse" x1="51.104" y1="88.945" x2="51.104" y2="51.791" id="gradient-3" gradientTransform="matrix(0.969423, -0.238615, 0.165741, 0.636649, -5.82383, 37.685587)">
+      <stop offset="0" style="stop-color: rgb(193, 193, 193);"/>
+      <stop offset="1" style="stop-color: rgb(255, 255, 255);"/>
     </linearGradient>
-    <linearGradient gradientUnits="userSpaceOnUse" x1="45" y1="77" x2="45" y2="77" id="gradient-2">
-      <stop offset="0" style="stop-color: #bada55"/>
-      <stop offset="1" style="stop-color: rgb(119, 118, 123);"/>
-    </linearGradient>
-    <linearGradient gradientUnits="userSpaceOnUse" x1="51" y1="90" x2="51" y2="90" id="gradient-3">
-      <stop offset="0" style="stop-color: #bada55"/>
-      <stop offset="1" style="stop-color: rgb(119, 118, 123);"/>
-    </linearGradient>
-    <linearGradient gradientUnits="userSpaceOnUse" x1="42" y1="64" x2="42" y2="64" id="gradient-4">
-      <stop offset="0" style="stop-color: #bada55"/>
-      <stop offset="1" style="stop-color: rgb(119, 118, 123);"/>
-    </linearGradient>
-    <linearGradient gradientUnits="userSpaceOnUse" x1="47" y1="51" x2="47" y2="51" id="gradient-5" spreadMethod="pad">
-      <stop offset="0" style="stop-color: #bada55"/>
-      <stop offset="1" style="stop-color: rgb(119, 118, 123);"/>
-    </linearGradient>
-    <linearGradient gradientUnits="userSpaceOnUse" x1="45" y1="77" x2="45" y2="77" id="gradient-6">
-      <stop offset="0" style="stop-color: #bada55"/>
-      <stop offset="1" style="stop-color: rgb(119, 118, 123);"/>
-    </linearGradient>
-    <linearGradient gradientUnits="userSpaceOnUse" x1="51" y1="90" x2="51" y2="90" id="gradient-7">
-      <stop offset="0" style="stop-color: #bada55"/>
-      <stop offset="1" style="stop-color: rgb(119, 118, 123);"/>
+    <linearGradient gradientUnits="userSpaceOnUse" x1="28.093" y1="55.079" x2="28.093" y2="58.958" id="gradient-2" gradientTransform="matrix(1.104983, 0, 0, 1.33899, -5.419507, -4.334904)">
+      <stop offset="0" style="stop-color: rgb(255, 255, 255)"/>
+      <stop offset="1" style="stop-color: rgb(56.687% 56.687% 56.687%)"/>
     </linearGradient>
   </defs>
-  <rect x="8" y="52" width="112" height="64" rx="8" fill="url(#base)"/>
-  <rect x="8" y="28" width="112" height="81.6" rx="8" fill="url(#face)"/>
-  <rect x="8.5" y="28.5" width="111" height="80.6" rx="7.5" fill="none" style="stroke: rgb(119, 118, 123);"/>
-  <path d="M 75 50.073 L 99 73.573 L 75 97.073" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 10; stroke: rgb(119, 118, 123);">
-    <title>side panel of arrow</title>
-  </path>
-  <path d="M 75.02 48.612 L 99.02 72.112 L 75.02 95.612" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 10; stroke: rgb(119, 118, 123);"/>
-  <path d="M 75 47 L 99 70.5 L 75 94" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-  <g stroke="url(#gradient-1)" stroke-width="6" stroke-linecap="round" fill="none" transform="matrix(1, 0, 0, 1.026144, 0, -0.241505)" style="">
-    <title>mid of white lines</title>
-    <path d="M30 51H64" style="stroke: url(&quot;#gradient-0&quot;);"/>
-    <path d="M20 64H64" style=""/>
-    <path d="M26 77H64" style="stroke: url(&quot;#gradient-2&quot;);"/>
-    <path d="M38 90H64" style="stroke: url(&quot;#gradient-3&quot;);"/>
+  <g>
+    <title>base</title>
+    <rect x="8" y="52" width="112" height="64" rx="8" fill="url(#base)"/>
+    <rect x="8" y="28" width="112" height="81.6" rx="8" fill="url(#face)"/>
+    <rect x="8.5" y="28.5" width="111" height="80.6" rx="7.5" fill="none" style="stroke: rgb(119, 118, 123);"/>
   </g>
-  <g stroke="url(#gradient-4)" stroke-width="6" stroke-linecap="round" fill="none" transform="matrix(1, 0, 0, 1, 0, 2.430347)">
-    <title>bottom of white lines</title>
-    <path d="M30 51H64" style="stroke: url(&quot;#gradient-5&quot;);"/>
-    <path d="M20 64H64" style=""/>
-    <path d="M26 77H64" style="stroke: url(&quot;#gradient-6&quot;);"/>
-    <path d="M38 90H64" style="stroke: url(&quot;#gradient-7&quot;);"/>
+  <g transform="matrix(1, 0, 0, 0.919029, 3.036354, 3.036748)" style="">
+    <title>flow</title>
+    <rect x="23.115" y="55.291" width="16.075" height="5.194" style="fill: rgb(255, 255, 255);" rx="2.597" ry="2.597"/>
+    <path id="rect1722" style="display: inline; stroke-width: 3.02157; stop-color: rgb(0, 0, 0); stroke-miterlimit: 30; fill: url(&quot;#gradient-3&quot;);" d="M 78.346 57.91 L 78.346 57.991 C 78.346 60.796 75.929 63.072 72.946 63.072 L 70.184 63.072 C 69.504 63.072 68.953 63.591 68.953 64.231 L 68.953 64.707 C 68.953 65.345 69.504 65.863 70.184 65.863 L 83.105 65.863 C 86.087 65.863 88.504 68.139 88.504 70.945 L 88.504 71.026 C 88.504 73.832 86.088 76.106 83.105 76.106 L 79.67 76.106 C 78.99 76.106 78.438 76.625 78.438 77.266 L 78.438 77.555 C 78.438 78.195 78.99 78.712 79.67 78.712 L 80.334 78.712 C 83.316 78.712 85.734 80.989 85.734 83.793 L 85.734 83.876 C 85.734 86.681 83.316 88.956 80.334 88.956 L 19.103 88.956 C 16.121 88.956 13.704 86.681 13.704 83.876 L 13.704 83.793 C 13.704 80.989 16.121 78.712 19.103 78.712 L 53.813 78.712 C 54.492 78.712 55.044 78.195 55.044 77.555 L 55.044 77.266 C 55.044 76.625 54.492 76.106 53.813 76.106 L 44.652 76.106 C 41.671 76.106 39.252 73.832 39.252 71.026 L 39.252 70.945 C 39.252 68.139 41.671 65.863 44.652 65.863 L 47.931 65.863 C 48.748 65.863 49.411 65.239 49.411 64.472 L 49.411 64.464 C 49.411 63.696 48.748 63.072 47.931 63.072 L 46.806 63.072 C 43.825 63.072 41.408 60.796 41.408 57.991 L 41.408 57.91 C 41.408 55.103 43.825 52.829 46.806 52.829 L 72.946 52.829 C 75.929 52.829 78.346 55.103 78.346 57.91 Z"/>
+    <rect x="17.585" y="69.415" width="16.075" height="5.194" style="fill: url(&quot;#gradient-2&quot;); stroke-width: 1;" rx="2.597" ry="2.597"/>
   </g>
-  <g stroke="url(#gradient-4)" stroke-width="6" stroke-linecap="round" fill="none">
-    <title>white lines</title>
-    <path d="M30 51H64" style="stroke: rgb(255, 255, 255);"/>
-    <path d="M20 64H64" style="stroke: rgb(255, 255, 255);"/>
-    <path d="M26 77H64" style="stroke: rgb(255, 255, 255);"/>
-    <path d="M38 90H64" style="stroke: rgb(255, 255, 255);"/>
+  <g style="" transform="matrix(0.395863, 0, 0, 0.396577, 123.672615, 37.045586)">
+    <title>arrow</title>
+    <path d="M -105.17 25.224 C -114.16 25.013 -121.55 32.232 -121.55 41.216 L -121.55 83.114 C -121.55 83.126 -121.54 83.134 -121.54 83.146 C -121.56 93.802 -121.54 104.458 -121.55 115.114 C -121.7 123.169 -114.95 130.544 -106.9 131.048 C -103.7 131.403 -100.6 130.509 -97.773 129.075 C -97.699 129.04 -97.624 129.013 -97.55 128.974 L -97.285 128.821 C -96.695 128.505 -96.113 128.173 -95.55 127.821 C -95.55 127.817 -95.55 127.817 -95.546 127.817 L -33.55 91.966 C -26.503 88.071 -23.492 78.536 -27.077 71.314 C -28.718 67.571 -32.015 64.962 -35.55 63.099 C -35.632 63.067 -35.714 63.04 -35.796 63.013 L -97.55 27.36 C -99.87 26.021 -102.49 25.286 -105.17 25.224 Z M -105.17 25.224" fill-rule="evenodd" style="stroke-width: 1; fill: url(&quot;#gradient-0&quot;);"/>
   </g>
 </svg>
