@@ -124,12 +124,14 @@ static void
 test_parse_server_list_sorts_by_name (void)
 {
   g_autoptr (BitrateSpeedtest) self = bitrate_speedtest_new ();
+  g_autoptr (BitrateSpeedtest) fresh_self = bitrate_speedtest_new ();
   g_autoptr (GBytes) json = bytes_from (
       "[{\"name\":\"Zulu\",\"server\":\"//z.example.com/\"},\n"
       " {\"name\":\"Alpha\",\"server\":\"//a.example.com/\"},\n"
       " {\"name\":\"Mike\",\"server\":\"//m.example.com/\"}]");
   g_autoptr (GBytes) empty = bytes_from ("[]");
   guint changed = 0;
+  guint fresh_changed = 0;
 
   // keep the background probe off the network
   bitrate_speedtest_set_preload_enabled (self, FALSE);
@@ -142,9 +144,12 @@ test_parse_server_list_sorts_by_name (void)
   g_assert_cmpstr (bitrate_speedtest_get_server_name_at (self, 1), ==, "Mike · LibreSpeed");
   g_assert_cmpstr (bitrate_speedtest_get_server_name_at (self, 2), ==, "Zulu · LibreSpeed");
 
-  // a list that fails to parse must not notify anyone
-  g_assert_nonnull (parse_server_list (self, BITRATE_BACKEND_LIBRESPEED, empty));
-  g_assert_cmpuint (changed, ==, 1);
+  // an empty first load fails and must not notify anyone
+  bitrate_speedtest_set_preload_enabled (fresh_self, FALSE);
+  g_signal_connect (fresh_self, "servers-changed", G_CALLBACK (on_servers_changed), &fresh_changed);
+
+  g_assert_nonnull (parse_server_list (fresh_self, BITRATE_BACKEND_LIBRESPEED, empty));
+  g_assert_cmpuint (fresh_changed, ==, 0);
 }
 
 #define GOOD_NAME "Test server"
@@ -475,3 +480,4 @@ main (int argc, char *argv[])
 
   return g_test_run ();
 }
+
