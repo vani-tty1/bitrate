@@ -11,5 +11,6 @@ src/bitrate-server-picker.c
 src/bitrate-trends.c
 src/bitrate-window.blp
 src/bitrate-window.c
+src/help-dialog.blp
 src/preferences-dialog.blp
 src/shortcuts-dialog.blp

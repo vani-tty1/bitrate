@@ -1,0 +1,107 @@
+using Gtk 4.0;
+using Adw 1;
+
+Adw.Dialog help_dialog {
+  title: _("Help");
+  follows-content-size: true;
+
+  Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      show-title: false;
+    }
+
+    ScrolledWindow {
+      hscrollbar-policy: never;
+      propagate-natural-height: true;
+      propagate-natural-width: true;
+
+      Adw.Clamp {
+        maximum-size: 360;
+        tightening-threshold: 360;
+        margin-top: 12;
+        margin-bottom: 48;
+        margin-start: 48;
+        margin-end: 48;
+
+        Box {
+          orientation: vertical;
+          spacing: 12;
+          hexpand: true;
+
+          Label {
+            label: _("Speed test not working?");
+            justify: center;
+            wrap: true;
+            margin-bottom: 12;
+
+            styles [
+              "title-4",
+            ]
+          }
+
+          Box {
+            spacing: 16;
+            hexpand: true;
+
+            Image {
+              icon-name: "network-wireless-symbolic";
+              icon-size: large;
+              valign: center;
+            }
+
+            Label {
+              label: _("Make sure you are connected to the internet");
+              wrap: true;
+              hexpand: true;
+              justify: left;
+              xalign: 0;
+            }
+          }
+
+          Box {
+            spacing: 16;
+            hexpand: true;
+
+            Image {
+              icon-name: "dialog-warning-symbolic";
+              icon-size: large;
+              valign: center;
+
+              styles [
+                "warning",
+              ]
+            }
+
+            Label {
+              label: _("A VPN or firewall may slow down or block the test");
+              wrap: true;
+              hexpand: true;
+              justify: left;
+              xalign: 0;
+            }
+          }
+
+          Box {
+            spacing: 16;
+            hexpand: true;
+
+            Image {
+              icon-name: "network-server-symbolic";
+              icon-size: large;
+              valign: center;
+            }
+
+            Label {
+              label: _("Try choosing a different server");
+              wrap: true;
+              hexpand: true;
+              justify: left;
+              xalign: 0;
+            }
+          }
+        }
+      }
+    }
+  }
+}

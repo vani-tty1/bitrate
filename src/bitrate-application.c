@@ -119,6 +119,15 @@ bitrate_application_about_action (GSimpleAction *action,
 }
 
 static void
+bitrate_show_help_dialog (GtkWindow *parent)
+{
+  g_autoptr (GtkBuilder) builder =
+      gtk_builder_new_from_resource ("/io/github/vani_tty1/bitrate/help-dialog.ui");
+  AdwDialog *dialog = ADW_DIALOG (gtk_builder_get_object (builder, "help_dialog"));
+
+  adw_dialog_present (dialog, GTK_WIDGET (parent));
+}
+static void
 bitrate_application_quit_action (GSimpleAction *action,
                                  GVariant *parameter,
                                  gpointer user_data)
@@ -152,9 +161,21 @@ bitrate_application_preferences_action (GSimpleAction *action,
     bitrate_show_preferences_dialog (parent);
 }
 
+static void
+bitrate_application_help_action (GSimpleAction *action,
+                                 GVariant *parameter,
+                                 gpointer user_data)
+{
+  GtkWindow *parent = gtk_application_get_active_window (GTK_APPLICATION (user_data));
+
+  if (parent != NULL)
+    bitrate_show_help_dialog (parent);
+}
+
 static const GActionEntry app_actions[] = {
   { "quit", bitrate_application_quit_action },
   { "about", bitrate_application_about_action },
+  { "help", bitrate_application_help_action },
   { "show-window", bitrate_application_show_window_action },
   { "preferences", bitrate_application_preferences_action },
 };
@@ -172,5 +193,8 @@ bitrate_application_init (BitrateApplication *self)
   gtk_application_set_accels_for_action (GTK_APPLICATION (self),
                                          "app.preferences",
                                          (const char *[]) { "<control>comma", NULL });
+  gtk_application_set_accels_for_action (GTK_APPLICATION (self),
+                                         "app.help",
+                                         (const char *[]) { "F1", NULL });
 }
 
