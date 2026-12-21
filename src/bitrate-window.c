@@ -62,6 +62,13 @@ struct _BitrateWindow
   BitrateSpeedtest *test;
 };
 
+typedef struct
+{
+  BitrateWindow *window;
+  BitrateServersRefreshed done;
+  gpointer done_data;
+} ServerRefreshRequest;
+
 G_DEFINE_FINAL_TYPE (BitrateWindow, bitrate_window, ADW_TYPE_APPLICATION_WINDOW)
 
 static void
@@ -168,13 +175,49 @@ on_server_picked (guint index,
   update_ready_server_label (self);
 }
 
+// a typed-in server is not in the list, so no row is marked as chosen
+static guint
+selected_server_row (BitrateWindow *self)
+{
+  return self->custom_server != NULL ? G_MAXUINT : self->server_selected;
+}
+
+static void
+on_server_list_refreshed (const char *error_log,
+                          gpointer user_data)
+{
+  ServerRefreshRequest *request = user_data;
+  BitrateWindow *self = request->window;
+
+  request->done (error_log == NULL ? G_LIST_MODEL (self->server_names) : NULL,
+                 selected_server_row (self), error_log, request->done_data);
+
+  g_object_unref (self);
+  g_free (request);
+}
+
+static void
+on_server_refresh_requested (BitrateServersRefreshed done,
+                             gpointer done_data,
+                             gpointer user_data)
+{
+  ServerRefreshRequest *request = g_new0 (ServerRefreshRequest, 1);
+  BitrateWindow *self = BITRATE_WINDOW (user_data);
+
+  request->window = g_object_ref (self);
+  request->done = done;
+  request->done_data = done_data;
+
+  bitrate_speedtest_refresh_servers (self->test, on_server_list_refreshed, request);
+}
+
 static void
 on_server_row_activated (BitrateWindow *self)
 {
   bitrate_show_server_dialog (GTK_WINDOW (self), G_LIST_MODEL (self->server_names),
-                              self->custom_server != NULL ? G_MAXUINT : self->server_selected,
+                              selected_server_row (self),
                               self->custom_server,
-                              on_server_picked, self);
+                              on_server_picked, on_server_refresh_requested, self);
 }
 
 static void
@@ -473,12 +516,11 @@ bitrate_window_warn_metered (BitrateWindow *self)
                                     bitrate_window_build_metered_content ());
   adw_alert_dialog_add_responses (ADW_ALERT_DIALOG (dialog),
                                   "cancel", _ ("_Cancel"),
-                                  "continue", _ ("_Test Anyway"),
+                                  "continue", _ ("_Continue"),
                                   NULL);
   adw_alert_dialog_set_response_appearance (ADW_ALERT_DIALOG (dialog),
                                             "continue",
                                             ADW_RESPONSE_DESTRUCTIVE);
-  adw_alert_dialog_set_response_appearance (ADW_ALERT_DIALOG (dialog), "cancel", ADW_RESPONSE_SUGGESTED);
   adw_alert_dialog_set_default_response (ADW_ALERT_DIALOG (dialog), "cancel");
   adw_alert_dialog_set_close_response (ADW_ALERT_DIALOG (dialog), "cancel");
   g_signal_connect_object (dialog, "response",

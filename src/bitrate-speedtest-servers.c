@@ -650,6 +650,9 @@ parse_librespeed_list (BitrateSpeedtest *self,
   g_autoptr (JsonParser) parser = json_parser_new ();
   JsonArray *arr = load_json_array (bytes, parser);
   guint added = 0;
+  // servers added by a refresh rank after the known ones, so the automatic
+  // probe keeps covering the same best few servers
+  guint next_rank = self->servers->len;
 
   if (arr == NULL)
     return "The LibreSpeed server list could not be read.";
@@ -669,7 +672,8 @@ parse_librespeed_list (BitrateSpeedtest *self,
 
       c = candidate_new (BITRATE_BACKEND_LIBRESPEED,
                          json_object_get_string_member_with_default (o, "name", base),
-                         g_steal_pointer (&base), added++);
+                         g_steal_pointer (&base), next_rank++);
+      added++;
       g_free (c->dl_path);
       g_free (c->ul_path);
       g_free (c->ping_path);
@@ -679,7 +683,8 @@ parse_librespeed_list (BitrateSpeedtest *self,
       g_ptr_array_add (self->servers, c);
     }
 
-  if (added == 0)
+  // a refresh that finds nothing new is fine, only a first load must not be empty
+  if (added == 0 && self->servers->len == 0)
     return "The LibreSpeed server list was empty.";
 
   return NULL;
@@ -809,6 +814,81 @@ bitrate_speedtest_load_servers (BitrateSpeedtest *self)
     }
 }
 
+static char *
+build_refresh_error_log (RefreshCtx *refresh,
+                         const GError *error,
+                         const char *parse_failure)
+{
+  g_autoptr (GDateTime) now = g_date_time_new_now_local ();
+  g_autofree char *time = g_date_time_format_iso8601 (now);
+  GString *log = g_string_new (NULL);
+
+  g_string_append_printf (log, "Time: %s\n", time);
+  g_string_append_printf (log, "Request: GET %s\n", LIBRESPEED_LIST_URL);
+  g_string_append_printf (log, "Network available: %s\n",
+                          g_network_monitor_get_network_available (g_network_monitor_get_default ())
+                              ? "yes"
+                              : "no");
+  g_string_append_printf (log, "HTTP status: %u %s\n", soup_message_get_status (refresh->msg),
+                          soup_message_get_reason_phrase (refresh->msg) != NULL
+                              ? soup_message_get_reason_phrase (refresh->msg)
+                              : "");
+
+  if (error != NULL)
+    g_string_append_printf (log, "Error: %s (%s, code %d)\n", error->message,
+                            g_quark_to_string (error->domain), error->code);
+
+  if (parse_failure != NULL)
+    g_string_append_printf (log, "Error: %s\n", parse_failure);
+
+  return g_string_free (log, FALSE);
+}
+
+static void
+refresh_done_cb (GObject *source,
+                 GAsyncResult *res,
+                 gpointer user_data)
+{
+  RefreshCtx *refresh = user_data;
+  BitrateSpeedtest *self = refresh->self;
+  g_autoptr (GError) error = NULL;
+  g_autoptr (GBytes) bytes = soup_session_send_and_read_finish (SOUP_SESSION (source), res, &error);
+  const char *parse_failure = NULL;
+  g_autofree char *error_log = NULL;
+
+  if (bytes != NULL)
+    parse_failure = parse_server_list (self, BITRATE_BACKEND_LIBRESPEED, bytes);
+
+  if (bytes == NULL || parse_failure != NULL)
+    error_log = build_refresh_error_log (refresh, error, parse_failure);
+
+  refresh->refreshed (error_log, refresh->user_data);
+
+  g_object_unref (refresh->msg);
+  g_free (refresh);
+  g_object_unref (self);
+}
+
+void
+bitrate_speedtest_refresh_servers (BitrateSpeedtest *self,
+                                   BitrateServerListRefreshed refreshed,
+                                   gpointer user_data)
+{
+  SoupMessage *msg = soup_message_new (SOUP_METHOD_GET, LIBRESPEED_LIST_URL);
+  RefreshCtx *refresh = g_new0 (RefreshCtx, 1);
+
+  g_return_if_fail (BITRATE_IS_SPEEDTEST (self));
+  g_return_if_fail (refreshed != NULL);
+
+  refresh->self = g_object_ref (self);
+  refresh->msg = msg;
+  refresh->refreshed = refreshed;
+  refresh->user_data = user_data;
+
+  soup_session_send_and_read_async (self->session, msg, G_PRIORITY_DEFAULT, NULL,
+                                    refresh_done_cb, refresh);
+}
+
 void
 bitrate_speedtest_set_custom_server (BitrateSpeedtest *self,
                                      const char *base)
@@ -902,3 +982,4 @@ bitrate_speedtest_select_server (BitrateSpeedtest *self)
         fetch_list (self, b, TRUE);
     }
 }
+

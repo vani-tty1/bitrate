@@ -58,6 +58,15 @@ void bitrate_speedtest_set_test_duration (BitrateSpeedtest *self, guint seconds)
 void bitrate_speedtest_set_skip_phases (BitrateSpeedtest *self, gboolean skip_download, gboolean skip_upload);
 
 void bitrate_speedtest_load_servers (BitrateSpeedtest *self);
+
+// Called exactly once when a refresh ends. error_log is NULL on success,
+// otherwise a multi-line description of what went wrong, meant for a bug report.
+typedef void (*BitrateServerListRefreshed) (const char *error_log, gpointer user_data);
+
+// Downloads the server list again and adds the servers that are new.
+void bitrate_speedtest_refresh_servers (BitrateSpeedtest *self,
+                                        BitrateServerListRefreshed refreshed,
+                                        gpointer user_data);
 void bitrate_speedtest_set_preferred_server (BitrateSpeedtest *self, const char *base);
 
 // A user-entered server that is not in the downloaded list. Pass NULL to forget it.

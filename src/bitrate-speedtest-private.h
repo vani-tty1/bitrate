@@ -113,6 +113,14 @@ struct _BitrateSpeedtest
   GBytes *upload_blob;
 };
 
+typedef struct
+{
+  BitrateSpeedtest *self;
+  SoupMessage *msg;
+  BitrateServerListRefreshed refreshed;
+  gpointer user_data;
+} RefreshCtx;
+
 void bitrate_speedtest_set_phase (BitrateSpeedtest *self,
                                   BitratePhase phase);
 void bitrate_speedtest_fail (BitrateSpeedtest *self,
