@@ -1,5 +1,5 @@
 Name:           bitrate
-Version:        0.6.1
+Version:        0.7.0
 Release:        1%{?dist}
 Summary:        A utility to test internet connection speed
 License:        GPL-3.0-or-later
