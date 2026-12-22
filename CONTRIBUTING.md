@@ -1,6 +1,6 @@
 # Contributing to Bitrate
 
-We would love for you to contribute to Bitrate!
+Thank you for your interest in contributing to Bitrate!
 
 Bitrate is a speed testing tool that runs tests against
 [LibreSpeed](https://librespeed.org/) servers.

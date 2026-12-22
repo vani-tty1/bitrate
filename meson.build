@@ -1,5 +1,5 @@
 project('bitrate', 'c',
-          version: '0.6.1',
+          version: '0.7.0',
     meson_version: '>= 1.7.0',
   default_options: [ 'warning_level=2', 'werror=false', 'c_std=gnu23', ],
 )
