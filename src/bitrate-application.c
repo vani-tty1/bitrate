@@ -112,6 +112,10 @@ bitrate_application_about_action (GSimpleAction *action,
   adw_about_dialog_set_debug_info (ADW_ABOUT_DIALOG (dialog), debug_text);
   adw_about_dialog_add_acknowledgement_section (ADW_ABOUT_DIALOG (dialog), "Special Thanks", acknowledgement);
   adw_about_dialog_set_debug_info_filename (ADW_ABOUT_DIALOG (dialog), "bitrate-debug.txt");
+  adw_about_dialog_add_other_app (ADW_ABOUT_DIALOG (dialog),
+                                  "io.github.vani_tty1.memerist",
+                                  _ ("Memerist"),
+                                  _ ("A simple meme editor"));
   adw_dialog_set_content_width (dialog, 380);
   adw_dialog_set_content_height (dialog, 675);
 
@@ -197,4 +201,3 @@ bitrate_application_init (BitrateApplication *self)
                                          "app.help",
                                          (const char *[]) { "F1", NULL });
 }
-

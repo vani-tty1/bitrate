@@ -10,5 +10,8 @@
   <gresource prefix="/io/github/vani_tty1/bitrate/icons/scalable/actions">
     <file preprocess="xml-stripblanks" alias="rocket-symbolic.svg">../data/icons/rocket-symbolic.svg</file>
   </gresource>
+  <gresource prefix="/io/github/vani_tty1/bitrate/icons/scalable/apps">
+    <file preprocess="xml-stripblanks" alias="io.github.vani_tty1.memerist.svg">../data/icons/io.github.vani_tty1.memerist.svg</file>
+  </gresource>
 </gresources>
 
