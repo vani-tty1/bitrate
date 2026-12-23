@@ -76,31 +76,10 @@ bitrate_application_about_action (GSimpleAction *action,
 {
   BitrateApplication *self = user_data;
   GtkWindow *window = gtk_application_get_active_window (GTK_APPLICATION (self));
-  g_autofree char *debug_info = NULL;
-  g_autofree char *os_release_content = NULL;
-  g_autoptr (GError) error = NULL;
-  g_autofree char *debug_text = NULL;
   AdwDialog *dialog;
   static const char *developers[] = { "Giovanni Rafanan <giovannirafanan609@gmail.com>", NULL };
   static const char *designers[] = { "Giovanni Rafanan <giovannirafanan609@gmail.com>", NULL };
   static const char *acknowledgement[] = { "LibreSpeed https://librespeed.org/", NULL };
-
-  if (!g_file_get_contents ("/etc/os-release", &os_release_content, NULL, &error))
-    {
-      os_release_content = g_strdup ("Could not read /etc/os-release");
-      g_clear_error (&error);
-    }
-
-  debug_text = g_strdup_printf (
-      "Bitrate %s\n"
-      "GTK version: %d.%d.%d\n"
-      "==> Runtime Info:\n"
-      "%s",
-      PACKAGE_VERSION,
-      gtk_get_major_version (),
-      gtk_get_minor_version (),
-      gtk_get_micro_version (),
-      os_release_content);
 
   dialog = adw_about_dialog_new_from_appdata (
       "/io/github/vani_tty1/bitrate/io.github.vani_tty1.bitrate.metainfo.xml",
@@ -109,13 +88,12 @@ bitrate_application_about_action (GSimpleAction *action,
   adw_about_dialog_set_version (ADW_ABOUT_DIALOG (dialog), PACKAGE_VERSION);
   adw_about_dialog_set_developers (ADW_ABOUT_DIALOG (dialog), developers);
   adw_about_dialog_set_designers (ADW_ABOUT_DIALOG (dialog), designers);
-  adw_about_dialog_set_debug_info (ADW_ABOUT_DIALOG (dialog), debug_text);
   adw_about_dialog_add_acknowledgement_section (ADW_ABOUT_DIALOG (dialog), "Special Thanks", acknowledgement);
-  adw_about_dialog_set_debug_info_filename (ADW_ABOUT_DIALOG (dialog), "bitrate-debug.txt");
   adw_about_dialog_add_other_app (ADW_ABOUT_DIALOG (dialog),
                                   "io.github.vani_tty1.memerist",
                                   _ ("Memerist"),
                                   _ ("A simple meme editor"));
+  adw_about_dialog_set_copyright (ADW_ABOUT_DIALOG (dialog), "© 2026 Giovanni Rafanan");
   adw_dialog_set_content_width (dialog, 380);
   adw_dialog_set_content_height (dialog, 675);
 
@@ -201,3 +179,4 @@ bitrate_application_init (BitrateApplication *self)
                                          "app.help",
                                          (const char *[]) { "F1", NULL });
 }
+
