@@ -58,6 +58,8 @@ void bitrate_speedtest_set_test_duration (BitrateSpeedtest *self, guint seconds)
 void bitrate_speedtest_set_skip_phases (BitrateSpeedtest *self, gboolean skip_download, gboolean skip_upload);
 
 void bitrate_speedtest_load_servers (BitrateSpeedtest *self);
+// TRUE while there is no server ready yet, "preload-changed" reports updates
+gboolean bitrate_speedtest_is_loading_servers (BitrateSpeedtest *self);
 
 // Called exactly once when a refresh ends. error_log is NULL on success,
 // otherwise a multi-line description of what went wrong, meant for a bug report.

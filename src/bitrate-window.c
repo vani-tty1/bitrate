@@ -116,6 +116,13 @@ selected_server_base (BitrateWindow *self)
   return bitrate_speedtest_get_server_base_at (self->test, self->server_selected - 1);
 }
 
+static gboolean
+is_fetching_servers (BitrateWindow *self)
+{
+  return bitrate_speedtest_is_loading_servers (self->test) ||
+         bitrate_speedtest_is_preloading (self->test);
+}
+
 static void
 update_ready_server_label (BitrateWindow *self)
 {
@@ -128,7 +135,7 @@ update_ready_server_label (BitrateWindow *self)
   else
     name = bitrate_speedtest_get_best_server (self->test);
 
-  if (name == NULL && bitrate_speedtest_is_preloading (self->test))
+  if (name == NULL && is_fetching_servers (self))
     name = _ ("Loading servers...");
 
   gtk_label_set_label (self->server_label, name != NULL ? name : "");
@@ -140,8 +147,22 @@ static void
 update_preload_spinner (BitrateWindow *self)
 {
   gtk_widget_set_visible (GTK_WIDGET (self->server_spinner),
-                          bitrate_speedtest_is_preloading (self->test) &&
+                          is_fetching_servers (self) &&
                               bitrate_speedtest_get_phase (self->test) == BITRATE_PHASE_IDLE);
+}
+
+// Start waits for the servers, Stop always works
+static void
+update_start_button (BitrateWindow *self)
+{
+  BitratePhase phase = bitrate_speedtest_get_phase (self->test);
+  gboolean can_start_test = phase == BITRATE_PHASE_IDLE ||
+                            phase == BITRATE_PHASE_DONE ||
+                            phase == BITRATE_PHASE_FAILED;
+
+  gtk_widget_set_sensitive (GTK_WIDGET (self->start_button),
+                            !can_start_test ||
+                                !bitrate_speedtest_is_loading_servers (self->test));
 }
 
 static void
@@ -242,6 +263,7 @@ on_preload_changed (BitrateSpeedtest *test,
     update_ready_server_label (self);
 
   update_preload_spinner (self);
+  update_start_button (self);
 }
 
 static void
@@ -404,6 +426,7 @@ on_phase_changed (BitrateSpeedtest *test,
 
   gtk_button_set_label (self->start_button, button);
   update_preload_spinner (self);
+  update_start_button (self);
 
   gtk_widget_set_sensitive (GTK_WIDGET (self->server_row),
                             (BitratePhase) phase == BITRATE_PHASE_DONE ||

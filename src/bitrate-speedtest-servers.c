@@ -771,6 +771,13 @@ list_done_cb (GObject *source,
   if (bytes != NULL && !self->loaded[l->backend])
     parse_server_list (self, l->backend, bytes);
 
+  // a failed download counts as finished too, so that Start can retry it
+  if (!l->for_run)
+    {
+      self->initial_lists_pending--;
+      bitrate_speedtest_emit_preload_changed (self);
+    }
+
   if (l->for_run && !stale && --self->lists_pending == 0)
     {
       if (self->candidates->len == 0 && find_by_base (self, self->preferred_base) == NULL)
@@ -810,8 +817,23 @@ bitrate_speedtest_load_servers (BitrateSpeedtest *self)
   for (int b = 0; b < BITRATE_N_BACKENDS; b++)
     {
       if (!self->loaded[b])
-        fetch_list (self, b, FALSE);
+        {
+          self->initial_lists_pending++;
+          fetch_list (self, b, FALSE);
+        }
     }
+
+  bitrate_speedtest_emit_preload_changed (self);
+}
+
+gboolean
+bitrate_speedtest_is_loading_servers (BitrateSpeedtest *self)
+{
+  g_return_val_if_fail (BITRATE_IS_SPEEDTEST (self), FALSE);
+
+  // refreshing an expired best server does not count
+  return self->initial_lists_pending > 0 ||
+         (self->preload_cancellable != NULL && self->best_cached == NULL);
 }
 
 static char *

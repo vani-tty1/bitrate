@@ -73,6 +73,8 @@ struct _BitrateSpeedtest
   GPtrArray *candidates;
   gboolean loaded[BITRATE_N_BACKENDS];
   int lists_pending;
+  // list downloads started by load_servers() that have not finished
+  int initial_lists_pending;
   char *preferred_base;
   Candidate *custom;
   int probes_pending;
