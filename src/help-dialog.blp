@@ -90,10 +90,60 @@ Adw.Dialog help_dialog {
               icon-name: "network-server-symbolic";
               icon-size: large;
               valign: center;
+
+              styles [
+                "accent",
+              ]
             }
 
             Label {
-              label: _("Try choosing a different server");
+              label: _("Switch to another server if results seem off");
+              wrap: true;
+              hexpand: true;
+              justify: left;
+              xalign: 0;
+            }
+          }
+
+          Box {
+            spacing: 16;
+            hexpand: true;
+
+            Image {
+              icon-name: "application-x-executable-symbolic";
+              icon-size: large;
+              valign: center;
+
+              styles [
+                "error",
+              ]
+            }
+
+            Label {
+              label: _("Pause other downloads and streaming, as they can slow down your test results.");
+              wrap: true;
+              hexpand: true;
+              justify: left;
+              xalign: 0;
+            }
+          }
+
+          Box {
+            spacing: 16;
+            hexpand: true;
+
+            Image {
+              icon-name: "network-wired-symbolic";
+              icon-size: large;
+              valign: center;
+
+              styles [
+                "success",
+              ]
+            }
+
+            Label {
+              label: _("Try using a wired connection for more accurate results");
               wrap: true;
               hexpand: true;
               justify: left;
