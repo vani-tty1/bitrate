@@ -183,14 +183,13 @@ test_cached_state_round_trip (void)
   const char *name, *base, *dl, *ul, *ping;
   gint32 backend;
   gint64 measured;
-  GVariant *floating;
 
   bitrate_speedtest_set_best_server_state (self, state);
   g_assert_cmpstr (bitrate_speedtest_get_best_server (self), ==, GOOD_NAME);
 
-  floating = bitrate_speedtest_get_best_server_state (self);
-  g_assert_nonnull (floating);
-  saved = g_variant_ref_sink (floating);
+  saved = bitrate_speedtest_get_best_server_state (self);
+  g_assert_nonnull (saved);
+  g_assert_false (g_variant_is_floating (saved));
 
   g_variant_get (saved, "(&si&s&s&s&sx)", &name, &backend, &base, &dl, &ul, &ping, &measured);
   g_assert_cmpstr (name, ==, GOOD_NAME);

@@ -468,9 +468,9 @@ bitrate_speedtest_get_best_server_state (BitrateSpeedtest *self)
 
   age = (g_get_monotonic_time () - self->best_cached_at) / G_USEC_PER_SEC;
 
-  return g_variant_new ("(sissssx)", c->name, (gint32) c->backend, c->base,
-                        c->dl_path, c->ul_path, c->ping_path,
-                        g_get_real_time () / G_USEC_PER_SEC - age);
+  return g_variant_ref_sink (g_variant_new ("(sissssx)", c->name, (gint32) c->backend, c->base,
+                                            c->dl_path, c->ul_path, c->ping_path,
+                                            g_get_real_time () / G_USEC_PER_SEC - age));
 }
 
 // paths come from a settings file, so only accept plain relative ones
@@ -896,12 +896,14 @@ bitrate_speedtest_refresh_servers (BitrateSpeedtest *self,
                                    BitrateServerListRefreshed refreshed,
                                    gpointer user_data)
 {
-  SoupMessage *msg = soup_message_new (SOUP_METHOD_GET, LIBRESPEED_LIST_URL);
-  RefreshCtx *refresh = g_new0 (RefreshCtx, 1);
+  SoupMessage *msg;
+  RefreshCtx *refresh;
 
   g_return_if_fail (BITRATE_IS_SPEEDTEST (self));
   g_return_if_fail (refreshed != NULL);
 
+  msg = soup_message_new (SOUP_METHOD_GET, LIBRESPEED_LIST_URL);
+  refresh = g_new0 (RefreshCtx, 1);
   refresh->self = g_object_ref (self);
   refresh->msg = msg;
   refresh->refreshed = refreshed;

@@ -88,6 +88,7 @@ void bitrate_speedtest_set_preload_enabled (BitrateSpeedtest *self, gboolean ena
 
 // Save and restore the cached best server, as a "(sissssx)" variant, so it
 // survives restarts. Restoring ignores anything expired or malformed.
+// The caller owns the returned state.
 GVariant *bitrate_speedtest_get_best_server_state (BitrateSpeedtest *self);
 void bitrate_speedtest_set_best_server_state (BitrateSpeedtest *self, GVariant *state);
 
