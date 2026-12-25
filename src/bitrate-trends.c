@@ -47,7 +47,6 @@ struct _BitrateTrends
 {
   GtkWidget *container;
   GtkDrawingArea *area;
-  GSettings *settings;
   JsonArray *entries;
   BitrateTrendMetric metric;
   GdkRGBA accent;
@@ -848,8 +847,8 @@ update_accent (BitrateTrends *self)
 }
 
 static void
-on_accent_changed (gpointer instance,
-                   gpointer pspec_or_key,
+on_accent_changed (AdwStyleManager *manager,
+                   GParamSpec *pspec,
                    BitrateTrends *self)
 {
   update_accent (self);
@@ -887,15 +886,13 @@ setup_controllers (BitrateTrends *self)
 
 BitrateTrends *
 bitrate_trends_new (GtkWidget *container,
-                    GtkDrawingArea *area,
-                    GSettings *settings)
+                    GtkDrawingArea *area)
 {
   BitrateTrends *self = g_new0 (BitrateTrends, 1);
 
   self->container = container;
   self->area = area;
   g_object_add_weak_pointer (G_OBJECT (area), (gpointer *) &self->area);
-  self->settings = g_object_ref (settings);
   self->metric = BITRATE_TREND_SPEED;
   self->selected = -1;
   self->pointer_y = -1.0;
@@ -922,7 +919,6 @@ bitrate_trends_free (BitrateTrends *self)
   if (self == NULL)
     return;
 
-  g_signal_handlers_disconnect_by_data (self->settings, self);
   g_signal_handlers_disconnect_by_data (adw_style_manager_get_default (), self);
 
   if (self->area != NULL)
@@ -939,7 +935,6 @@ bitrate_trends_free (BitrateTrends *self)
 
   g_clear_object (&self->animation);
   g_clear_pointer (&self->entries, json_array_unref);
-  g_clear_object (&self->settings);
   g_free (self);
 }
 

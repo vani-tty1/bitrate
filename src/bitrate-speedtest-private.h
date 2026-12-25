@@ -135,7 +135,6 @@ char *bitrate_speedtest_build_url (BitrateSpeedtest *self,
 void bitrate_speedtest_emit_progress (BitrateSpeedtest *self,
                                       BitratePhase phase,
                                       double value);
-void bitrate_speedtest_emit_finished (BitrateSpeedtest *self);
 void bitrate_speedtest_emit_servers_changed (BitrateSpeedtest *self);
 void bitrate_speedtest_emit_best_server_changed (BitrateSpeedtest *self);
 void bitrate_speedtest_emit_preload_changed (BitrateSpeedtest *self);

@@ -300,7 +300,6 @@ on_servers_changed (BitrateSpeedtest *test,
 
 static void
 set_live_value (BitrateWindow *self,
-                BitratePhase phase,
                 double value)
 {
   g_autofree char *text = NULL;
@@ -453,7 +452,7 @@ on_progress (BitrateSpeedtest *test,
              double value,
              BitrateWindow *self)
 {
-  set_live_value (self, (BitratePhase) phase, value);
+  set_live_value (self, value);
 }
 
 static void
@@ -652,7 +651,7 @@ bitrate_window_init (BitrateWindow *self)
 
   self->settings = g_settings_new ("io.github.vani_tty1.bitrate");
   self->speed_gauge = bitrate_gauge_new (self->gauge, self->settings);
-  self->trends = bitrate_trends_new (self->trends_box, self->trends_area, self->settings);
+  self->trends = bitrate_trends_new (self->trends_box, self->trends_area);
   self->history = bitrate_history_new (GTK_WINDOW (self), self->history_list,
                                        self->history_stack, self->trends);
 

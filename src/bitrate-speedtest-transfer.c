@@ -258,7 +258,6 @@ finish_transfer (BitrateSpeedtest *self)
     }
 
   bitrate_speedtest_set_phase (self, BITRATE_PHASE_DONE);
-  bitrate_speedtest_emit_finished (self);
 }
 
 static gboolean

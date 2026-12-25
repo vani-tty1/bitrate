@@ -31,7 +31,6 @@ enum
 {
   SIGNAL_PHASE_CHANGED,
   SIGNAL_PROGRESS,
-  SIGNAL_FINISHED,
   SIGNAL_FAILED,
   SIGNAL_SERVERS_CHANGED,
   SIGNAL_BEST_SERVER_CHANGED,
@@ -60,12 +59,6 @@ bitrate_speedtest_emit_progress (BitrateSpeedtest *self,
                                  double value)
 {
   g_signal_emit (self, signals[SIGNAL_PROGRESS], 0, (int) phase, value);
-}
-
-void
-bitrate_speedtest_emit_finished (BitrateSpeedtest *self)
-{
-  g_signal_emit (self, signals[SIGNAL_FINISHED], 0);
 }
 
 void
@@ -283,9 +276,6 @@ bitrate_speedtest_class_init (BitrateSpeedtestClass *klass)
   signals[SIGNAL_PROGRESS] =
       g_signal_new ("progress", G_TYPE_FROM_CLASS (klass), G_SIGNAL_RUN_LAST,
                     0, NULL, NULL, NULL, G_TYPE_NONE, 2, G_TYPE_INT, G_TYPE_DOUBLE);
-  signals[SIGNAL_FINISHED] =
-      g_signal_new ("finished", G_TYPE_FROM_CLASS (klass), G_SIGNAL_RUN_LAST,
-                    0, NULL, NULL, NULL, G_TYPE_NONE, 0);
   signals[SIGNAL_FAILED] =
       g_signal_new ("failed", G_TYPE_FROM_CLASS (klass), G_SIGNAL_RUN_LAST,
                     0, NULL, NULL, NULL, G_TYPE_NONE, 1, G_TYPE_STRING);

@@ -34,8 +34,7 @@ typedef enum
 } BitrateTrendMetric;
 
 BitrateTrends *bitrate_trends_new (GtkWidget *container,
-                                   GtkDrawingArea *area,
-                                   GSettings *settings);
+                                   GtkDrawingArea *area);
 void bitrate_trends_free (BitrateTrends *self);
 void bitrate_trends_set_entries (BitrateTrends *self,
                                  JsonArray *entries);
