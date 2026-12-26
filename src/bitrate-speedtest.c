@@ -101,6 +101,7 @@ bitrate_speedtest_cancel_everything (BitrateSpeedtest *self)
   self->generation++;
   self->ping_generation++;
   self->waiting_for_preload = FALSE;
+  self->waiting_for_ping = FALSE;
   bitrate_speedtest_stop_tick (self);
 
   if (self->phase_cancellable != NULL)

@@ -421,8 +421,9 @@ test_ping_then_download (void)
 
   bitrate_speedtest_cancel (t);
 
-  g_assert_cmpuint (f.phases->len, >=, 1);
-  g_assert_cmpint (g_array_index (f.phases, int, 0), ==, BITRATE_PHASE_DOWNLOAD);
+  g_assert_cmpuint (f.phases->len, >=, 2);
+  g_assert_cmpint (g_array_index (f.phases, int, 0), ==, BITRATE_PHASE_PING);
+  g_assert_cmpint (g_array_index (f.phases, int, 1), ==, BITRATE_PHASE_DOWNLOAD);
   g_assert_true (f.saw_ping);
   g_assert_cmpfloat (bitrate_speedtest_get_ping (t), >, 0.0);
 

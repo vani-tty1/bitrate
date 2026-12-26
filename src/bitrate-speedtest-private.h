@@ -95,6 +95,7 @@ struct _BitrateSpeedtest
   GArray *rtts;
   int ping_sent;
   guint ping_generation;
+  gboolean waiting_for_ping;
 
   guint test_seconds;
   gboolean skip_download;
@@ -150,7 +151,7 @@ void bitrate_speedtest_cancel_preload (BitrateSpeedtest *self);
 void bitrate_speedtest_invalidate_best_server (BitrateSpeedtest *self);
 void bitrate_speedtest_watch_network (BitrateSpeedtest *self);
 
-// latency and jitter measurement, runs alongside the download
+// latency and jitter measurement, a test waits for it before transferring
 void bitrate_speedtest_measure_ping (BitrateSpeedtest *self);
 void bitrate_speedtest_start_ping (BitrateSpeedtest *self);
 

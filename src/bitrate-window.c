@@ -366,7 +366,7 @@ on_phase_changed (BitrateSpeedtest *test,
       status = _ ("Finding the best server…");
       break;
     case BITRATE_PHASE_PING:
-      status = _ ("Measuring latency…");
+      status = _ ("Starting test…");
       if (bitrate_speedtest_get_server (test) != NULL)
         gtk_label_set_label (self->server_label,
                              bitrate_speedtest_get_server (test));

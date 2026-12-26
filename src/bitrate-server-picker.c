@@ -166,10 +166,6 @@ server_dialog_on_refreshed (GListModel *names,
   AdwDialog *dialog = ADW_DIALOG (done_data);
   ServerDialogState *state = g_object_get_data (G_OBJECT (dialog), "bitrate-server-state");
 
-  // on failure the old list is still shown
-  if (names != NULL)
-    server_dialog_populate (GTK_LIST_BOX (state->list), names, selected);
-
   server_dialog_set_loading (state, FALSE);
 
   if (names == NULL)

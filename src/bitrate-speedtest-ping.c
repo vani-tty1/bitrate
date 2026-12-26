@@ -64,6 +64,14 @@ ping_finish (BitrateSpeedtest *self)
     }
 
   bitrate_speedtest_emit_ping_finished (self);
+
+  // a ping measured between tests has no transfer to start
+  if (self->waiting_for_ping)
+    {
+      self->waiting_for_ping = FALSE;
+      bitrate_speedtest_start_transfer (self, self->skip_download ? BITRATE_PHASE_UPLOAD
+                                                                  : BITRATE_PHASE_DOWNLOAD);
+    }
 }
 
 static void
@@ -218,9 +226,9 @@ bitrate_speedtest_measure_ping (BitrateSpeedtest *self)
 void
 bitrate_speedtest_start_ping (BitrateSpeedtest *self)
 {
-  // ping runs in the background, the download starts right away
+  // the transfer starts once the ping is done, so it can't inflate the latency
+  self->waiting_for_ping = TRUE;
+  bitrate_speedtest_set_phase (self, BITRATE_PHASE_PING);
   bitrate_speedtest_measure_ping (self);
-  bitrate_speedtest_start_transfer (self, self->skip_download ? BITRATE_PHASE_UPLOAD
-                                                              : BITRATE_PHASE_DOWNLOAD);
 }
 
