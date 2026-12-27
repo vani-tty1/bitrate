@@ -118,8 +118,6 @@ server_dialog_show_refresh_error (AdwDialog *dialog,
   gtk_scrolled_window_set_child (GTK_SCROLLED_WINDOW (scroller), log_view);
   gtk_scrolled_window_set_min_content_height (GTK_SCROLLED_WINDOW (scroller), 140);
 
-  gtk_widget_add_css_class (copy_button, "pill");
-  gtk_widget_add_css_class (close_button, "pill");
   gtk_box_set_homogeneous (GTK_BOX (buttons), TRUE);
   gtk_box_append (GTK_BOX (buttons), copy_button);
   gtk_box_append (GTK_BOX (buttons), close_button);
@@ -165,6 +163,10 @@ server_dialog_on_refreshed (GListModel *names,
 {
   AdwDialog *dialog = ADW_DIALOG (done_data);
   ServerDialogState *state = g_object_get_data (G_OBJECT (dialog), "bitrate-server-state");
+
+  // re-list before hiding the spinner, so the old list is never shown again
+  if (names != NULL)
+    server_dialog_populate (GTK_LIST_BOX (state->list), names, selected);
 
   server_dialog_set_loading (state, FALSE);
 

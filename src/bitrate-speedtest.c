@@ -100,6 +100,7 @@ bitrate_speedtest_cancel_everything (BitrateSpeedtest *self)
 {
   self->generation++;
   self->ping_generation++;
+  self->is_pinging = FALSE;
   self->waiting_for_preload = FALSE;
   self->waiting_for_ping = FALSE;
   bitrate_speedtest_stop_tick (self);

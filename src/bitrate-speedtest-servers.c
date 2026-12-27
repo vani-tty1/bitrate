@@ -77,7 +77,7 @@ candidate_new (BitrateBackend backend,
   Candidate *c = g_new0 (Candidate, 1);
 
   c->backend = backend;
-  c->name = g_strdup_printf ("%s · LibreSpeed", name);
+  c->name = g_strdup_printf ("%s", name);
   c->base = base;
   c->rank = rank;
 
@@ -284,14 +284,14 @@ preload_finished (BitrateSpeedtest *self)
       bitrate_speedtest_emit_best_server_changed (self);
     }
 
+  // ping first, so that listeners never see an idle gap between probe and ping
+  if (!waiting && best != NULL)
+    bitrate_speedtest_ping_selected_server (self);
+
   bitrate_speedtest_emit_preload_changed (self);
 
   if (!waiting)
-    {
-      if (best != NULL)
-        bitrate_speedtest_ping_selected_server (self);
-      return;
-    }
+    return;
 
   if (best == NULL)
     {

@@ -93,6 +93,7 @@ struct _BitrateSpeedtest
   gboolean preload_enabled;
 
   GArray *rtts;
+  gboolean is_pinging;
   int ping_sent;
   guint ping_generation;
   gboolean waiting_for_ping;

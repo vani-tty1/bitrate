@@ -81,6 +81,7 @@ const char *bitrate_speedtest_get_server_base_at (BitrateSpeedtest *self, guint 
 // Name of the server that was probed in the background, or NULL if none is ready.
 const char *bitrate_speedtest_get_best_server (BitrateSpeedtest *self);
 gboolean bitrate_speedtest_is_preloading (BitrateSpeedtest *self);
+gboolean bitrate_speedtest_is_pinging (BitrateSpeedtest *self);
 
 // Turn background probing on or off, e.g. while the window is hidden.
 // A test that is already running is never touched.

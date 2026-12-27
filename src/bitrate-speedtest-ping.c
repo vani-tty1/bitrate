@@ -63,6 +63,7 @@ ping_finish (BitrateSpeedtest *self)
       self->ping = g_array_index (self->rtts, double, self->rtts->len / 2);
     }
 
+  self->is_pinging = FALSE;
   bitrate_speedtest_emit_ping_finished (self);
 
   // a ping measured between tests has no transfer to start
@@ -219,8 +220,17 @@ bitrate_speedtest_measure_ping (BitrateSpeedtest *self)
   g_array_set_size (self->rtts, 0);
   self->ping_sent = 0;
   self->ping_generation++;
+  self->is_pinging = TRUE;
 
   ping_next (self);
+}
+
+gboolean
+bitrate_speedtest_is_pinging (BitrateSpeedtest *self)
+{
+  g_return_val_if_fail (BITRATE_IS_SPEEDTEST (self), FALSE);
+
+  return self->is_pinging;
 }
 
 void

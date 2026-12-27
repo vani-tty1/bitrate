@@ -204,10 +204,9 @@ selected_server_row (BitrateWindow *self)
 }
 
 static void
-on_server_list_refreshed (const char *error_log,
-                          gpointer user_data)
+finish_server_refresh (ServerRefreshRequest *request,
+                       const char *error_log)
 {
-  ServerRefreshRequest *request = user_data;
   BitrateWindow *self = request->window;
 
   request->done (error_log == NULL ? G_LIST_MODEL (self->server_names) : NULL,
@@ -215,6 +214,38 @@ on_server_list_refreshed (const char *error_log,
 
   g_object_unref (self);
   g_free (request);
+}
+
+static void
+on_refresh_progressed (BitrateSpeedtest *test,
+                       ServerRefreshRequest *request)
+{
+  if (is_fetching_servers (request->window) || bitrate_speedtest_is_pinging (test))
+    return;
+
+  g_signal_handlers_disconnect_by_data (test, request);
+  finish_server_refresh (request, NULL);
+}
+
+static void
+on_server_list_refreshed (const char *error_log,
+                          gpointer user_data)
+{
+  ServerRefreshRequest *request = user_data;
+  BitrateSpeedtest *test = request->window->test;
+
+  if (error_log != NULL)
+    {
+      finish_server_refresh (request, error_log);
+      return;
+    }
+
+  // keep the picker loading until the probes and the ping end
+  g_signal_connect (test, "preload-changed", G_CALLBACK (on_refresh_progressed), request);
+  g_signal_connect (test, "ping-finished", G_CALLBACK (on_refresh_progressed), request);
+
+  // there may be nothing to wait for
+  on_refresh_progressed (test, request);
 }
 
 static void
