@@ -1,8 +1,13 @@
 // Unit tests
 
 #include "../src/bitrate-speedtest-servers.c"
-
 #include <libsoup/soup.h>
+
+#define GOOD_NAME "Test server"
+#define GOOD_BASE "https://example.com/speedtest/"
+#define GOOD_DL "garbage.php"
+#define GOOD_UL "empty.php"
+#define GOOD_PING "empty.php"
 
 static void
 test_normalize_base (void)
@@ -86,7 +91,7 @@ test_parse_librespeed_skips_bad_entries (void)
 
   g_assert_null (parse_librespeed_list (self, json));
   g_assert_cmpuint (bitrate_speedtest_get_n_servers (self), ==, 1);
-  g_assert_cmpstr (bitrate_speedtest_get_server_name_at (self, 0), ==, "A · LibreSpeed");
+  g_assert_cmpstr (bitrate_speedtest_get_server_name_at (self, 0), ==, "A");
 }
 
 static void
@@ -126,9 +131,9 @@ test_parse_server_list_sorts_by_name (void)
   g_autoptr (BitrateSpeedtest) self = bitrate_speedtest_new ();
   g_autoptr (BitrateSpeedtest) fresh_self = bitrate_speedtest_new ();
   g_autoptr (GBytes) json = bytes_from (
-      "[{\"name\":\"Zulu\",\"server\":\"//z.example.com/\"},\n"
-      " {\"name\":\"Alpha\",\"server\":\"//a.example.com/\"},\n"
-      " {\"name\":\"Mike\",\"server\":\"//m.example.com/\"}]");
+      "[{\"name\":\"Mista\",\"server\":\"//z.example.com/\"},\n"
+      " {\"name\":\"Bucciarati\",\"server\":\"//a.example.com/\"},\n"
+      " {\"name\":\"Giorno\",\"server\":\"//m.example.com/\"}]");
   g_autoptr (GBytes) empty = bytes_from ("[]");
   guint changed = 0;
   guint fresh_changed = 0;
@@ -140,9 +145,9 @@ test_parse_server_list_sorts_by_name (void)
   g_assert_null (parse_server_list (self, BITRATE_BACKEND_LIBRESPEED, json));
   g_assert_cmpuint (changed, ==, 1);
   g_assert_cmpuint (bitrate_speedtest_get_n_servers (self), ==, 3);
-  g_assert_cmpstr (bitrate_speedtest_get_server_name_at (self, 0), ==, "Alpha · LibreSpeed");
-  g_assert_cmpstr (bitrate_speedtest_get_server_name_at (self, 1), ==, "Mike · LibreSpeed");
-  g_assert_cmpstr (bitrate_speedtest_get_server_name_at (self, 2), ==, "Zulu · LibreSpeed");
+  g_assert_cmpstr (bitrate_speedtest_get_server_name_at (self, 0), ==, "Bucciarati");
+  g_assert_cmpstr (bitrate_speedtest_get_server_name_at (self, 1), ==, "Giorno");
+  g_assert_cmpstr (bitrate_speedtest_get_server_name_at (self, 2), ==, "Mista");
 
   // an empty first load fails and must not notify anyone
   bitrate_speedtest_set_preload_enabled (fresh_self, FALSE);
@@ -151,12 +156,6 @@ test_parse_server_list_sorts_by_name (void)
   g_assert_nonnull (parse_server_list (fresh_self, BITRATE_BACKEND_LIBRESPEED, empty));
   g_assert_cmpuint (fresh_changed, ==, 0);
 }
-
-#define GOOD_NAME "Test server"
-#define GOOD_BASE "https://example.com/speedtest/"
-#define GOOD_DL "garbage.php"
-#define GOOD_UL "empty.php"
-#define GOOD_PING "empty.php"
 
 // builds a saved best-server state that was measured `age` seconds ago
 static GVariant *
