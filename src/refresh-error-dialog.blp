@@ -1,0 +1,72 @@
+using Gtk 4.0;
+using Adw 1;
+
+Adw.Dialog refresh_error_dialog {
+  content-width: 400;
+  follows-content-size: true;
+  default-widget: close_button;
+
+  child: Box {
+    orientation: vertical;
+    spacing: 12;
+    margin-top: 24;
+    margin-bottom: 24;
+    margin-start: 24;
+    margin-end: 24;
+
+    Image {
+      icon-name: "dialog-warning-symbolic";
+      pixel-size: 48;
+
+      styles [
+        "warning",
+      ]
+    }
+
+    Label {
+      label: _("Could not refresh servers");
+      wrap: true;
+      justify: center;
+
+      styles [
+        "title-2",
+      ]
+    }
+
+    Label {
+      label: _("The server list could not be downloaded. Check your connection.");
+      wrap: true;
+      justify: center;
+    }
+
+    ScrolledWindow {
+      min-content-height: 140;
+
+      TextView log_view {
+        editable: false;
+        cursor-visible: false;
+        monospace: true;
+        wrap-mode: word_char;
+        top-margin: 8;
+        bottom-margin: 8;
+        left-margin: 8;
+        right-margin: 8;
+      }
+    }
+
+    Box {
+      spacing: 12;
+      homogeneous: true;
+
+      Button copy_button {
+        label: _("Copy _Log");
+        use-underline: true;
+      }
+
+      Button close_button {
+        label: _("_Close");
+        use-underline: true;
+      }
+    }
+  };
+}

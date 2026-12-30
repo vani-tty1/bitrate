@@ -5,6 +5,8 @@
     <file preprocess="xml-stripblanks">shortcuts-dialog.ui</file>
     <file preprocess="xml-stripblanks">preferences-dialog.ui</file>
     <file preprocess="xml-stripblanks">help-dialog.ui</file>
+    <file preprocess="xml-stripblanks">server-picker-dialog.ui</file>
+    <file preprocess="xml-stripblanks">refresh-error-dialog.ui</file>
     <file>io.github.vani_tty1.bitrate.metainfo.xml</file>
   </gresource>
   <gresource prefix="/io/github/vani_tty1/bitrate/icons/scalable/actions">

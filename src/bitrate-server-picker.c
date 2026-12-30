@@ -19,7 +19,6 @@
  */
 
 #include "bitrate-server-picker.h"
-#include <glib/gi18n.h>
 
 typedef struct
 {
@@ -69,68 +68,22 @@ static void
 server_dialog_show_refresh_error (AdwDialog *dialog,
                                   const char *error_log)
 {
+  g_autoptr (GtkBuilder) builder = NULL;
   AdwDialog *error_dialog;
-  GtkWidget *content;
-  GtkWidget *icon;
-  GtkWidget *title;
-  GtkWidget *message;
-  GtkWidget *scroller;
-  GtkWidget *log_view;
-  GtkWidget *buttons;
-  GtkWidget *copy_button;
-  GtkWidget *close_button;
+  GtkTextView *log_view;
+  GObject *copy_button;
+  GObject *close_button;
 
   if (gtk_widget_get_root (GTK_WIDGET (dialog)) == NULL)
     return;
 
-  error_dialog = adw_dialog_new ();
-  content = gtk_box_new (GTK_ORIENTATION_VERTICAL, 12);
-  icon = gtk_image_new_from_icon_name ("dialog-warning-symbolic");
-  title = gtk_label_new (_ ("Could not refresh servers"));
-  message = gtk_label_new (_ ("The server list could not be downloaded. Check your connection."));
-  scroller = gtk_scrolled_window_new ();
-  log_view = gtk_text_view_new ();
-  buttons = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 12);
-  copy_button = gtk_button_new_with_mnemonic (_ ("Copy _Log"));
-  close_button = gtk_button_new_with_mnemonic (_ ("_Close"));
+  builder = gtk_builder_new_from_resource ("/io/github/vani_tty1/bitrate/refresh-error-dialog.ui");
+  error_dialog = ADW_DIALOG (gtk_builder_get_object (builder, "refresh_error_dialog"));
+  log_view = GTK_TEXT_VIEW (gtk_builder_get_object (builder, "log_view"));
+  copy_button = gtk_builder_get_object (builder, "copy_button");
+  close_button = gtk_builder_get_object (builder, "close_button");
 
-  gtk_image_set_pixel_size (GTK_IMAGE (icon), 48);
-  gtk_widget_add_css_class (icon, "warning");
-
-  gtk_widget_add_css_class (title, "title-2");
-  gtk_label_set_wrap (GTK_LABEL (title), TRUE);
-  gtk_label_set_justify (GTK_LABEL (title), GTK_JUSTIFY_CENTER);
-
-  gtk_label_set_wrap (GTK_LABEL (message), TRUE);
-  gtk_label_set_justify (GTK_LABEL (message), GTK_JUSTIFY_CENTER);
-
-  gtk_text_view_set_editable (GTK_TEXT_VIEW (log_view), FALSE);
-  gtk_text_view_set_cursor_visible (GTK_TEXT_VIEW (log_view), FALSE);
-  gtk_text_view_set_monospace (GTK_TEXT_VIEW (log_view), TRUE);
-  gtk_text_view_set_wrap_mode (GTK_TEXT_VIEW (log_view), GTK_WRAP_WORD_CHAR);
-  gtk_text_view_set_top_margin (GTK_TEXT_VIEW (log_view), 8);
-  gtk_text_view_set_bottom_margin (GTK_TEXT_VIEW (log_view), 8);
-  gtk_text_view_set_left_margin (GTK_TEXT_VIEW (log_view), 8);
-  gtk_text_view_set_right_margin (GTK_TEXT_VIEW (log_view), 8);
-  gtk_text_buffer_set_text (gtk_text_view_get_buffer (GTK_TEXT_VIEW (log_view)), error_log, -1);
-
-  gtk_widget_add_css_class (scroller, "card");
-  gtk_scrolled_window_set_child (GTK_SCROLLED_WINDOW (scroller), log_view);
-  gtk_scrolled_window_set_min_content_height (GTK_SCROLLED_WINDOW (scroller), 140);
-
-  gtk_box_set_homogeneous (GTK_BOX (buttons), TRUE);
-  gtk_box_append (GTK_BOX (buttons), copy_button);
-  gtk_box_append (GTK_BOX (buttons), close_button);
-
-  gtk_widget_set_margin_top (content, 24);
-  gtk_widget_set_margin_bottom (content, 24);
-  gtk_widget_set_margin_start (content, 24);
-  gtk_widget_set_margin_end (content, 24);
-  gtk_box_append (GTK_BOX (content), icon);
-  gtk_box_append (GTK_BOX (content), title);
-  gtk_box_append (GTK_BOX (content), message);
-  gtk_box_append (GTK_BOX (content), scroller);
-  gtk_box_append (GTK_BOX (content), buttons);
+  gtk_text_buffer_set_text (gtk_text_view_get_buffer (log_view), error_log, -1);
 
   g_signal_connect_data (copy_button, "clicked",
                          G_CALLBACK (server_dialog_on_copy_log_clicked),
@@ -138,10 +91,6 @@ server_dialog_show_refresh_error (AdwDialog *dialog,
   g_signal_connect_swapped (close_button, "clicked",
                             G_CALLBACK (adw_dialog_close), error_dialog);
 
-  adw_dialog_set_content_width (error_dialog, 400);
-  adw_dialog_set_follows_content_size (error_dialog, TRUE);
-  adw_dialog_set_default_widget (error_dialog, close_button);
-  adw_dialog_set_child (error_dialog, content);
   adw_dialog_present (error_dialog, GTK_WIDGET (dialog));
 }
 
@@ -286,96 +235,38 @@ bitrate_show_server_dialog (GtkWindow *parent,
                             BitrateServersRefresh refresh,
                             gpointer user_data)
 {
+  g_autoptr (GtkBuilder) builder =
+      gtk_builder_new_from_resource ("/io/github/vani_tty1/bitrate/server-picker-dialog.ui");
   ServerDialogState *state = g_new0 (ServerDialogState, 1);
-  AdwDialog *dialog = adw_dialog_new ();
-  GtkWidget *toolbar = adw_toolbar_view_new ();
-  GtkWidget *scroller = gtk_scrolled_window_new ();
-  GtkWidget *list = gtk_list_box_new ();
-  GtkWidget *custom_list = gtk_list_box_new ();
-  GtkWidget *custom_row = adw_entry_row_new ();
-  GtkWidget *content = gtk_box_new (GTK_ORIENTATION_VERTICAL, 12);
-  GtkWidget *search = gtk_search_entry_new ();
-  GtkWidget *search_box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
-  GtkWidget *header = adw_header_bar_new ();
-  GtkWidget *refresh_button = gtk_button_new_from_icon_name ("view-refresh-symbolic");
-  GtkWidget *stack = gtk_stack_new ();
-  GtkWidget *spinner = adw_spinner_new ();
+  AdwDialog *dialog = ADW_DIALOG (gtk_builder_get_object (builder, "server_dialog"));
+  GObject *custom_row = gtk_builder_get_object (builder, "custom_row");
 
   state->picked = picked;
   state->refresh = refresh;
   state->user_data = user_data;
-  state->search = GTK_SEARCH_ENTRY (search);
-  state->search_box = search_box;
-  state->stack = stack;
-  state->list = list;
-  state->refresh_button = refresh_button;
+  state->search = GTK_SEARCH_ENTRY (gtk_builder_get_object (builder, "search"));
+  state->search_box = GTK_WIDGET (gtk_builder_get_object (builder, "search_box"));
+  state->stack = GTK_WIDGET (gtk_builder_get_object (builder, "stack"));
+  state->list = GTK_WIDGET (gtk_builder_get_object (builder, "server_list"));
+  state->refresh_button = GTK_WIDGET (gtk_builder_get_object (builder, "refresh_button"));
 
-  server_dialog_populate (GTK_LIST_BOX (list), names, selected);
+  server_dialog_populate (GTK_LIST_BOX (state->list), names, selected);
+  gtk_list_box_set_filter_func (GTK_LIST_BOX (state->list), server_dialog_filter_row, state, NULL);
 
-  gtk_widget_set_tooltip_text (refresh_button, _ ("Refresh Servers"));
-  adw_header_bar_pack_start (ADW_HEADER_BAR (header), refresh_button);
-
-  gtk_widget_set_halign (spinner, GTK_ALIGN_CENTER);
-  gtk_widget_set_valign (spinner, GTK_ALIGN_CENTER);
-  gtk_widget_set_size_request (spinner, 48, 48);
-
-  adw_preferences_row_set_title (ADW_PREFERENCES_ROW (custom_row), _ ("Custom server URL"));
-  adw_entry_row_set_show_apply_button (ADW_ENTRY_ROW (custom_row), TRUE);
   if (custom_url != NULL)
     gtk_editable_set_text (GTK_EDITABLE (custom_row), custom_url);
 
-  gtk_widget_add_css_class (custom_list, "boxed-list");
-  gtk_list_box_set_selection_mode (GTK_LIST_BOX (custom_list), GTK_SELECTION_NONE);
-  gtk_list_box_append (GTK_LIST_BOX (custom_list), custom_row);
-
-  gtk_widget_add_css_class (list, "boxed-list");
-  gtk_widget_set_valign (list, GTK_ALIGN_START);
-  gtk_list_box_set_selection_mode (GTK_LIST_BOX (list), GTK_SELECTION_NONE);
-  gtk_list_box_set_filter_func (GTK_LIST_BOX (list), server_dialog_filter_row, state, NULL);
-
-  gtk_search_entry_set_placeholder_text (GTK_SEARCH_ENTRY (search), _ ("Search servers"));
-  gtk_widget_set_margin_start (search, 12);
-  gtk_widget_set_margin_end (search, 12);
-  gtk_widget_set_margin_bottom (search, 6);
-  gtk_box_append (GTK_BOX (search_box), search);
-
-  gtk_widget_set_margin_top (content, 12);
-  gtk_widget_set_margin_bottom (content, 12);
-  gtk_widget_set_margin_start (content, 12);
-  gtk_widget_set_margin_end (content, 12);
-  gtk_box_append (GTK_BOX (content), custom_list);
-  gtk_box_append (GTK_BOX (content), list);
-
-  gtk_scrolled_window_set_child (GTK_SCROLLED_WINDOW (scroller), content);
-  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (scroller),
-                                  GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
-  gtk_widget_set_vexpand (scroller, TRUE);
-
-  gtk_stack_add_named (GTK_STACK (stack), scroller, "list");
-  gtk_stack_add_named (GTK_STACK (stack), spinner, "loading");
-
-  adw_toolbar_view_add_top_bar (ADW_TOOLBAR_VIEW (toolbar), header);
-  adw_toolbar_view_add_top_bar (ADW_TOOLBAR_VIEW (toolbar), search_box);
-  adw_toolbar_view_set_content (ADW_TOOLBAR_VIEW (toolbar), stack);
-
-  adw_dialog_set_title (dialog, _ ("Select Server"));
-  adw_dialog_set_content_width (dialog, 400);
-  adw_dialog_set_content_height (dialog, 650);
-  adw_dialog_set_child (dialog, toolbar);
-
-  gtk_search_entry_set_key_capture_widget (GTK_SEARCH_ENTRY (search), GTK_WIDGET (dialog));
-  g_signal_connect_swapped (search, "search-changed",
-                            G_CALLBACK (server_dialog_on_search_changed), list);
+  g_signal_connect_swapped (state->search, "search-changed",
+                            G_CALLBACK (server_dialog_on_search_changed), state->list);
   g_signal_connect (custom_row, "apply",
                     G_CALLBACK (server_dialog_on_custom_apply), dialog);
   g_signal_connect (custom_row, "changed",
                     G_CALLBACK (server_dialog_on_custom_changed), NULL);
-  g_signal_connect_swapped (refresh_button, "clicked",
+  g_signal_connect_swapped (state->refresh_button, "clicked",
                             G_CALLBACK (server_dialog_on_refresh_clicked), dialog);
-  g_signal_connect (list, "row-activated",
+  g_signal_connect (state->list, "row-activated",
                     G_CALLBACK (server_dialog_on_row_activated), dialog);
   g_object_set_data_full (G_OBJECT (dialog), "bitrate-server-state", state, g_free);
 
   adw_dialog_present (dialog, GTK_WIDGET (parent));
 }
-

@@ -1,0 +1,98 @@
+using Gtk 4.0;
+using Adw 1;
+
+Adw.Dialog server_dialog {
+  title: _("Select Server");
+  content-width: 600;
+  content-height: 650;
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      [start]
+      Button refresh_button {
+        icon-name: "view-refresh-symbolic";
+        tooltip-text: _("Refresh Servers");
+      }
+    }
+
+    [top]
+    Box search_box {
+      orientation: vertical;
+
+      SearchEntry search {
+        placeholder-text: _("Search servers");
+        key-capture-widget: server_dialog;
+        margin-start: 12;
+        margin-end: 12;
+        margin-bottom: 6;
+      }
+    }
+
+    content: Stack stack {
+      StackPage {
+        name: "list";
+
+        child: ScrolledWindow {
+          hscrollbar-policy: never;
+          vexpand: true;
+
+          Box {
+            orientation: vertical;
+            spacing: 12;
+            margin-top: 12;
+            margin-bottom: 12;
+            margin-start: 12;
+            margin-end: 12;
+
+            ListBox {
+              selection-mode: none;
+
+              styles [
+                "boxed-list",
+              ]
+
+              Adw.EntryRow custom_row {
+                title: _("Custom server URL");
+                show-apply-button: true;
+              }
+            }
+
+            ListBox server_list {
+              selection-mode: none;
+              valign: start;
+
+              styles [
+                "boxed-list",
+              ]
+            }
+          }
+        };
+      }
+
+      StackPage {
+        name: "loading";
+
+        child: Box {
+          orientation: vertical;
+          halign: center;
+          valign: center;
+          spacing: 12;
+
+          Adw.Spinner {
+            width-request: 64;
+            height-request: 64;
+          }
+
+          Label {
+            label: _("Refreshing");
+
+            styles [
+              "title-2",
+            ]
+          }
+        };
+      }
+    };
+  };
+}
