@@ -27,7 +27,7 @@ template $BitrateWindow: Adw.ApplicationWindow {
       Adw.ViewStackPage {
         name: "test";
         title: _("Test");
-        icon-name: "power-profile-performance-symbolic";
+        icon-name: "speedometer";
 
         child: ScrolledWindow {
           hscrollbar-policy: never;
@@ -406,7 +406,7 @@ template $BitrateWindow: Adw.ApplicationWindow {
                     Button {
                       child: Adw.ButtonContent {
                         label: _("Export");
-                        icon-name: "document-send-symbolic";
+                        icon-name: "export";
                       };
 
                       clicked => $on_export_clicked() swapped;
