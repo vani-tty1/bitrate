@@ -14,8 +14,9 @@ A speedtest app using [librespeed](https://librespeed.org/) servers.
 
 >NOTE: To try the latest build, download the Flatpak bundle from the artifacts of the most recent 
 successful run on the [Github Actions](https://github.com/vani-tty1/bitrate/actions) page.
-Do keep in mind that it will be using the .Devel manifest so the app uses the nightly icon and a
-striped Adw.HeaderBar.
+Snapshot builds are expected to be buggy, unpolished, and sometimes even crash unexpectedly.
+The current status of the latest build is a work-in-progress and does not reflect the stability,
+features, or final state of the official release build.
 
 ### Other packaging formats
 

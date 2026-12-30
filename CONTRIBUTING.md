@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="data/icons/hicolor/scalable/apps/io.github.vani_tty1.bitrate.Devel.svg" alt="bitrate logo" width="128"/>
+</div>
+
 # Contributing to Bitrate
 
 Thank you for your interest in contributing to Bitrate!
