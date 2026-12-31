@@ -14,7 +14,7 @@
     <file preprocess="xml-stripblanks" alias="export.svg">../data/icons/export.svg</file>
     <file preprocess="xml-stripblanks" alias="speedometer.svg">../data/icons/speedometer.svg</file>
     <file preprocess="xml-stripblanks" alias="radiowaves-symbolic.svg">../data/icons/radiowaves-1-symbolic.svg</file>
-    <file preprocess="xml-stripblanks" alias="dialog-warning.svg">../data/icons/dialog-warning-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="warning-symbolic.svg">../data/icons/dialog-warning-symbolic.svg</file>
     <file preprocess="xml-stripblanks" alias="server-symbolic.svg">../data/icons/network-server-symbolic.svg</file>
     <file preprocess="xml-stripblanks" alias="pegged-wheels-symbolic.svg">../data/icons/application-x-executable-symbolic.svg</file>
     <file preprocess="xml-stripblanks" alias="wired-symbolic.svg">../data/icons/network-wired-symbolic.svg</file>
