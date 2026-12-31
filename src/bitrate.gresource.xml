@@ -13,6 +13,11 @@
     <file preprocess="xml-stripblanks" alias="rocket-symbolic.svg">../data/icons/rocket-symbolic.svg</file>
     <file preprocess="xml-stripblanks" alias="export.svg">../data/icons/export.svg</file>
     <file preprocess="xml-stripblanks" alias="speedometer.svg">../data/icons/speedometer.svg</file>
+    <file preprocess="xml-stripblanks" alias="radiowaves-symbolic.svg">../data/icons/radiowaves-1-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="dialog-warning.svg">../data/icons/dialog-warning-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="server-symbolic.svg">../data/icons/network-server-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="pegged-wheels-symbolic.svg">../data/icons/application-x-executable-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="wired-symbolic.svg">../data/icons/network-wired-symbolic.svg</file>
   </gresource>
   <gresource prefix="/io/github/vani_tty1/bitrate/icons/scalable/apps">
     <file preprocess="xml-stripblanks" alias="io.github.vani_tty1.memerist.svg">../data/icons/io.github.vani_tty1.memerist.svg</file>
