@@ -1,4 +1,4 @@
-<div align="start">
+<div align="center">
 <img src="data/icons/hicolor/scalable/apps/io.github.vani_tty1.bitrate.svg" alt="bitrate logo" width="128"/>
 </div>
 
@@ -8,7 +8,10 @@
 
 # bitrate
 
-A speedtest app using [librespeed](https://librespeed.org/) servers.
+A speedtest app using [LibreSpeed](https://librespeed.org/) servers.
+
+Bitrate tries to follow the [GNOME Human Interface Guidelines](https://developer.gnome.org/hig/),
+particularly the principle that the best apps do one thing and do it well.
 
 ## Install
 
@@ -58,3 +61,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
  
 SPDX-License-Identifier: GPL-3.0-or-later
 ```
+## Code of Conduct
+
+All contributors are expected to uphold the [Code of Conduct](CODE_OF_CONDUCT.md).
+Before submitting your first dispatch, please also consult the [Contributor Field Manual](CONTRIBUTING.md).
