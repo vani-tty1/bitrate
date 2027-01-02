@@ -5,6 +5,10 @@
 			<default>""</default>
 			<summary>Preferred speed test server</summary>
 		</key>
+		<key name="custom-server" type="s">
+			<default>""</default>
+			<summary>Typed-in speed test server URL</summary>
+		</key>
 		<key name="best-server" type="(sissssx)">
 			<default>('', 0, '', '', '', '', 0)</default>
 			<summary>Cached best speed test server</summary>

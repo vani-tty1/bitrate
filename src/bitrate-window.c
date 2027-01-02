@@ -192,7 +192,10 @@ on_server_picked (guint index,
 
   base = selected_server_base (self);
   bitrate_speedtest_set_preferred_server (self->test, base);
-  g_settings_set_string (self->settings, "server", base != NULL ? base : "");
+  g_settings_set_string (self->settings, "server",
+                         custom_url == NULL && base != NULL ? base : "");
+  g_settings_set_string (self->settings, "custom-server",
+                         custom_url != NULL ? custom_url : "");
   update_ready_server_label (self);
 }
 
@@ -301,7 +304,7 @@ static void
 on_servers_changed (BitrateSpeedtest *test,
                     BitrateWindow *self)
 {
-  g_autofree char *saved = g_settings_get_string (self->settings, "server");
+  g_autofree char *saved_server = g_settings_get_string (self->settings, "server");
   g_autoptr (GtkStringList) model = gtk_string_list_new (NULL);
   guint selected = 0;
 
@@ -311,15 +314,9 @@ on_servers_changed (BitrateSpeedtest *test,
     {
       gtk_string_list_append (model, bitrate_speedtest_get_server_name_at (test, i));
 
-      if (g_strcmp0 (bitrate_speedtest_get_server_base_at (test, i), saved) == 0)
+      if (g_strcmp0 (bitrate_speedtest_get_server_base_at (test, i), saved_server) == 0)
         selected = i + 1;
     }
-
-  // a saved server that isn't in the list is one the user typed in
-  g_clear_pointer (&self->custom_server, g_free);
-  if (selected == 0 && saved[0] != '\0')
-    self->custom_server = g_strdup (saved);
-  bitrate_speedtest_set_custom_server (test, self->custom_server);
 
   g_clear_object (&self->server_names);
   self->server_names = g_steal_pointer (&model);
@@ -715,15 +712,20 @@ bitrate_window_init (BitrateWindow *self)
   }
 
   {
-    g_autofree char *saved = g_settings_get_string (self->settings, "server");
+    g_autofree char *saved_server = g_settings_get_string (self->settings, "server");
+    g_autofree char *saved_custom_server = g_settings_get_string (self->settings, "custom-server");
 
-    if (saved[0] != '\0')
+    if (saved_custom_server[0] != '\0')
       {
-        self->custom_server = g_steal_pointer (&saved);
+        self->custom_server = g_steal_pointer (&saved_custom_server);
         bitrate_speedtest_set_custom_server (self->test, self->custom_server);
         bitrate_speedtest_set_preferred_server (self->test, self->custom_server);
         update_server_row (self);
         update_ready_server_label (self);
+      }
+    else
+      {
+        bitrate_speedtest_set_preferred_server (self->test, saved_server);
       }
   }
 
